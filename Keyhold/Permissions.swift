@@ -5,7 +5,7 @@ import ApplicationServices
 enum Permissions {
     static var isTrusted: Bool { AXIsProcessTrusted() }
 
-    /// Adds Wipe to the Accessibility list and opens that settings pane.
+    /// Adds Keyhold to the Accessibility list and opens that settings pane.
     @MainActor
     static func requestAccess() {
         // The literal value of `kAXTrustedCheckOptionPrompt`, whose imported

@@ -74,7 +74,7 @@ struct MainView: View {
 
     private var title: String {
         switch screen {
-        case .setup: "Welcome to Wipe"
+        case .setup: "Welcome to Keyhold"
         case .ready: "Ready when you are"
         case .locked: "Keyboard locked"
         }
@@ -106,7 +106,7 @@ struct MainView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("One permission to get started")
                         .font(.headline)
-                    Text("Wipe needs Accessibility access to pause your keys while you clean.")
+                    Text("Keyhold needs Accessibility access to pause your keys while you clean.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -185,9 +185,9 @@ struct MainView: View {
     private var footnoteText: String {
         switch screen {
         case .setup:
-            "Wipe never records or sends what you type. You can turn access off at any time in System Settings."
+            "Keyhold never records or sends what you type. You can turn access off at any time in System Settings."
         case .ready, .locked:
-            "Your mouse and trackpad keep working, so you can always unlock from this window. Quitting Wipe unlocks too."
+            "Your mouse and trackpad keep working, so you can always unlock from this window. Quitting Keyhold unlocks too."
         }
     }
 }

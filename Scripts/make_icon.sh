@@ -2,7 +2,7 @@
 # Regenerates every AppIcon size from make_icon.swift.
 set -eu
 cd "$(dirname "$0")/.."
-set_dir="Wipe/Assets.xcassets/AppIcon.appiconset"
+set_dir="Keyhold/Assets.xcassets/AppIcon.appiconset"
 mkdir -p "$set_dir"
 master="$set_dir/icon_512x512@2x.png"
 DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}" \

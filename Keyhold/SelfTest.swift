@@ -5,7 +5,7 @@ import SwiftUI
 
 /// End-to-end self-test, debug builds only.
 ///
-/// Wipe posts synthetic key events into the system and watches, with a second
+/// Keyhold posts synthetic key events into the system and watches, with a second
 /// listen-only tap at the far end of the event stream, which of them survive its
 /// own blocking tap. That exercises the real tap, lock, window and timers; the only
 /// part it cannot cover is the physical keyboard.
@@ -299,7 +299,7 @@ enum SelfTest {
     }
 
     /// Listen-only tap at the end of the session event stream: it sees only
-    /// what Wipe's blocking tap let through.
+    /// what Keyhold's blocking tap let through.
     @MainActor
     private final class Observer {
         private(set) var probeDowns = 0

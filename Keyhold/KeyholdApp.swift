@@ -1,14 +1,14 @@
 import AppKit
 import SwiftUI
 
-/// Wipe is an open-it, use-it, quit-it app: one window, no menu bar item,
+/// Keyhold is an open-it, use-it, quit-it app: one window, no menu bar item,
 /// nothing left running. Closing the window quits, which also frees the keyboard.
 @main
-struct WipeApp: App {
+struct KeyholdApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
-        Window("Wipe", id: MainView.windowID) {
+        Window("Keyhold", id: MainView.windowID) {
             MainView(controller: delegate.controller)
         }
         .windowStyle(.hiddenTitleBar)
