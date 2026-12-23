@@ -22,6 +22,8 @@ struct SolidButtonStyle: ButtonStyle {
             .padding(.vertical, 8)
             .background(Theme.ink.opacity(configuration.isPressed ? 0.75 : 1), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             .opacity(isEnabled ? 1 : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
             .contentShape(Rectangle())
     }
 }
@@ -75,15 +77,24 @@ struct CommandRing: View {
 
     private let diameter: CGFloat = 172
     private let lineWidth: CGFloat = 5
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
-            Circle()
-                .stroke(Theme.wash, lineWidth: lineWidth)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(Theme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
+            ZStack {
+                Circle()
+                    .stroke(Theme.wash, lineWidth: lineWidth)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(Theme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+            // The ring swells and settles once as the lock engages or lets go.
+            .phaseAnimator([false, true, false], trigger: isLocked) { ring, swollen in
+                ring.scaleEffect(swollen && !reduceMotion ? 1.05 : 1)
+            } animation: { swollen in
+                swollen ? .snappy(duration: 0.12) : .spring(duration: 0.4, bounce: 0.35)
+            }
 
             HStack(spacing: 12) {
                 Keycap(size: 54, isPressed: leftPressed)

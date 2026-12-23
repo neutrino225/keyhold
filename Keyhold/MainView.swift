@@ -57,6 +57,8 @@ struct MainView: View {
             isLocked: isLocked
         )
         .animation(reduceMotion ? nil : .snappy, value: isLocked)
+        // Letting go early drains the ring from where it was instead of blanking it.
+        .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: lock.phase == .idle)
     }
 
     // MARK: - Heading
@@ -65,6 +67,8 @@ struct MainView: View {
         VStack(spacing: 8) {
             Text(title)
                 .font(.friendlyTitle)
+                .tracking(-0.4)
+                .contentTransition(.opacity)
             Text(message)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
