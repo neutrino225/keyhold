@@ -49,7 +49,19 @@ final class AppController {
     #endif
 
     /// The app's single window, handed over by `MainView` once it is on screen.
+    /// The window the main view last reported being in. It can be stale or
+    /// missing, so use `lockWindow` to act on the window.
     @ObservationIgnored weak var mainWindow: NSWindow?
+
+    /// The window to bring forward when locking: the one the main view reported
+    /// if it is still on screen or in the Dock, otherwise any ordinary window.
+    var lockWindow: NSWindow? {
+        func isUsable(_ window: NSWindow) -> Bool {
+            (window.isVisible || window.isMiniaturized) && window.canBecomeMain
+        }
+        if let mainWindow, isUsable(mainWindow) { return mainWindow }
+        return NSApp.windows.first(where: isUsable)
+    }
 
     // MARK: - Permission
 
@@ -91,7 +103,7 @@ final class AppController {
     }
 
     private func presentLockState(_ isLocked: Bool) {
-        if let window = mainWindow {
+        if let window = lockWindow {
             if isLocked {
                 // The window is the way out, so bring it where it can be clicked.
                 if window.isMiniaturized { window.deminiaturize(nil) }

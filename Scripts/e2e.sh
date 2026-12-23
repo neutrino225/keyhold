@@ -8,7 +8,7 @@ OUT="$(mktemp -d)"
 status=0
 for mode in full crash after-crash; do
   pkill -x Wipe 2>/dev/null; sleep 0.5
-  open -n -W "$APP" --args --self-test "$mode" "$OUT/$mode.txt"
+  open -n -W "$APP" --args -NSTreatUnknownArgumentsAsOpen NO --self-test "$mode" "$OUT/$mode.txt"
   echo "== $mode =="
   cat "$OUT/$mode.txt" 2>/dev/null || { echo "FAIL no result written"; status=1; }
   grep -q "^FAIL\|RESULT FAIL" "$OUT/$mode.txt" 2>/dev/null && status=1

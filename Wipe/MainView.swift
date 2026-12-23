@@ -214,7 +214,8 @@ private struct WindowReader: NSViewRepresentable {
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
-            onChange(window)
+            // Leaving a window is not news; the controller checks for staleness.
+            if let window { onChange(window) }
         }
     }
 }

@@ -69,15 +69,19 @@ enum SelfTest {
 
             // Lock with the chord.
             holdCommands()
+            await wait(0.2)
             check("both ⌘ keys show as pressed", lock.leftCommandDown && lock.rightCommandDown)
-            await wait(1.5)
+            await wait(1.3)
             check("chord: not locked before 2 s", !lock.isLocked)
             await wait(0.7)
             check("chord: locked after holding both ⌘", lock.isLocked)
             releaseCommands()
+            await wait(0.2)
             check("keys show as released", !lock.leftCommandDown && !lock.rightCommandDown)
             await wait(0.3)
-            check("window comes forward while locked", controller.mainWindow?.isVisible == true && controller.mainWindow?.level == .floating)
+            check("window comes forward while locked",
+                  controller.lockWindow?.isVisible == true && controller.lockWindow?.level == .floating,
+                  windowReport)
 
             // Keys are swallowed.
             observer.reset()
@@ -106,7 +110,7 @@ enum SelfTest {
             await wait(2.2)
             check("locked: ⌘ + ⌘ with another key does not unlock", lock.isLocked)
             releaseCommands()
-            await wait(0.2)
+            await wait(0.5)
 
             // Unlock with the chord.
             holdCommands()
@@ -114,7 +118,7 @@ enum SelfTest {
             check("chord: unlocked after holding both ⌘", !lock.isLocked)
             releaseCommands()
             await wait(0.6)
-            check("window returns to normal after unlock", controller.mainWindow?.level == .normal)
+            check("window returns to normal after unlock", controller.lockWindow?.level == .normal, windowReport)
             observer.reset()
             await pressProbe()
             check("unlocked again: key reaches apps", observer.probeDowns == 1)
@@ -123,7 +127,7 @@ enum SelfTest {
             controller.toggleLock()
             await wait(0.4)
             check("locks without the hold when asked directly", lock.isLocked)
-            if let button = controller.mainWindow?.contentView.flatMap({ Self.findButton(in: $0, depth: 0) }) {
+            if let button = controller.lockWindow?.contentView.flatMap({ Self.findButton(in: $0, depth: 0) }) {
                 _ = button.accessibilityPerformPress()
                 await wait(0.3)
                 check("window: Unlock button unlocks", !lock.isLocked)
@@ -168,6 +172,14 @@ enum SelfTest {
         }
 
         // MARK: Plumbing
+
+        /// What the app's windows look like, for explaining a failed window check.
+        private var windowReport: String {
+            let all = NSApp.windows.map {
+                "\(type(of: $0)) visible=\($0.isVisible) level=\($0.level.rawValue) main=\($0.canBecomeMain)"
+            }
+            return "reported=\(controller.mainWindow != nil) chosen=\(controller.lockWindow != nil) all=[\(all.joined(separator: "; "))]"
+        }
 
         private func prepare() async -> Bool {
             for _ in 0..<30 where !controller.isTapRunning { await wait(0.1) }
