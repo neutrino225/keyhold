@@ -1,0 +1,54 @@
+name: Wipe
+options:
+  bundleIdPrefix: local.wipe
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_APP_SANDBOX: NO
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Wipe:
+    type: application
+    platform: macOS
+    sources: [Wipe]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.wipe.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Wipe
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  # Deliberately not hosted in Wipe.app: running tests must never launch the app
+  # (and so never create an event tap). The pure logic is compiled in directly.
+  WipeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - WipeTests
+      - Wipe/KeyEvent.swift
+      - Wipe/ChordDetector.swift
+      - Wipe/KeyGate.swift
+      - Wipe/KeyboardLock.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.wipe.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Wipe:
+    build:
+      targets:
+        Wipe: all
+        WipeTests: [test]
+    test:
+      targets: [WipeTests]

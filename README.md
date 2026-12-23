@@ -1,0 +1,49 @@
+# Wipe
+
+A menu bar app that locks the keyboard so you can clean it. Hold **both ⌘ keys**
+for a moment to lock, and again to unlock. The mouse and trackpad keep working.
+
+Requires macOS 26, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+## Build and test
+
+```sh
+cd apps/Wipe
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodegen generate
+xcodebuild -project Wipe.xcodeproj -scheme Wipe -configuration Debug -derivedDataPath build build
+xcodebuild -project Wipe.xcodeproj -scheme Wipe -configuration Debug -derivedDataPath build test
+```
+
+Tests compile the lock logic directly and never launch the app or create an event tap.
+
+`Scripts/make_icon.sh` regenerates the app icon.
+
+## Run
+
+```sh
+open build/Build/Products/Debug/Wipe.app
+```
+
+Wipe has no Dock icon; look for the keyboard symbol in the menu bar.
+
+## Grant Accessibility access
+
+On first run, click **Open Settings** and switch Wipe on under
+System Settings → Privacy & Security → Accessibility. Wipe notices within a second.
+
+**You have to do this again after every rebuild that changes the binary.** The app
+is ad-hoc signed, so macOS treats a new build as a different app. If Wipe is
+listed and switched on but still says access is missing, remove it from the list
+with the − button and add it again (or run `tccutil reset Accessibility local.wipe.app`).
+
+## Getting the keyboard back
+
+Hold both ⌘ keys, click **Unlock** on the panel, use the menu bar item, or wait
+for auto-unlock (2 minutes by default). Quitting or force-quitting Wipe also
+returns the keyboard, as does putting the Mac to sleep.
+
+## Limits
+
+The Touch ID / power button and keys typed while macOS secure input is on
+(password fields) can't be intercepted by any app.
