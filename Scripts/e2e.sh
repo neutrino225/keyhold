@@ -1,6 +1,6 @@
 #!/bin/bash
 # End-to-end test of a Debug build. Wipe must already have Accessibility access.
-# It locks the keyboard for a few seconds at a time; total run is about 15 s.
+# It locks the keyboard for a few seconds at a time; total run is about 25 s.
 set -u
 cd "$(dirname "$0")/.."
 APP="$PWD/build/Build/Products/Debug/Wipe.app"

@@ -45,16 +45,45 @@ struct Keycap: View {
     }
 }
 
-/// The two ⌘ keys side by side: the one gesture the app has.
-struct KeycapPair: View {
-    var size: CGFloat = 60
-    var isPressed = false
+/// The two ⌘ keys inside a ring. Each key sinks as it is held; with both held
+/// the ring fills, and a full ring means the keyboard is locked.
+struct CommandRing: View {
+    var leftPressed = false
+    var rightPressed = false
+    /// How much of the ring is drawn, from 0 to 1.
+    var progress = 0.0
+    var isLocked = false
+
+    private let diameter: CGFloat = 172
+    private let lineWidth: CGFloat = 5
 
     var body: some View {
-        HStack(spacing: size * 0.2) {
-            Keycap(size: size, isPressed: isPressed)
-            Keycap(size: size, isPressed: isPressed)
+        ZStack {
+            Circle()
+                .stroke(Theme.wash, lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: progress)
+                .stroke(Color.accentColor, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+
+            HStack(spacing: 12) {
+                Keycap(size: 54, isPressed: leftPressed)
+                Keycap(size: 54, isPressed: rightPressed)
+            }
+
+            if isLocked {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 30, height: 30)
+                    .background(Color.accentColor, in: Circle())
+                    .overlay(Circle().strokeBorder(Color(nsColor: .windowBackgroundColor), lineWidth: 3))
+                    .offset(y: diameter / 2)
+                    .transition(.scale.combined(with: .opacity))
+            }
         }
+        .frame(width: diameter, height: diameter)
+        .padding(.bottom, 12)
         .accessibilityHidden(true)
     }
 }

@@ -2,7 +2,7 @@ import Foundation
 
 /// Detects the "hold both ⌘ keys" gesture. Pure logic: time is passed in.
 struct ChordDetector {
-    static let holdDuration: TimeInterval = 0.4
+    static let holdDuration: TimeInterval = 2
 
     private enum State: Equatable {
         case idle
@@ -12,8 +12,9 @@ struct ChordDetector {
     }
 
     private var state = State.idle
-    private var leftDown = false
-    private var rightDown = false
+    /// Whether each ⌘ key is physically held, for showing the keys on screen.
+    private(set) var leftDown = false
+    private(set) var rightDown = false
     private var otherModifierDown = false
     private var heldKeys: Set<UInt16> = []
 

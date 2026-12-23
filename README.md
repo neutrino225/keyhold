@@ -1,7 +1,7 @@
 # Wipe
 
-Locks the keyboard so you can clean it. Open Wipe, hold **both ⌘ keys** for a
-moment to lock, and again to unlock. Quit it when you're done; nothing stays
+Locks the keyboard so you can clean it. Open Wipe, hold **both ⌘ keys** for two
+seconds to lock, and again to unlock. Quit it when you're done; nothing stays
 running in the background. The mouse and trackpad keep working throughout.
 
 Requires macOS 26, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
@@ -58,6 +58,6 @@ listen-only tap, which ones get through.
 Scripts/e2e.sh
 ```
 
-Wipe needs Accessibility access first. The run takes about 15 seconds and
+Wipe needs Accessibility access first. The run takes about 25 seconds and
 locks the keyboard for a few seconds at a time. It cannot cover the physical
 keyboard, so try the real ⌘ + ⌘ hold once by hand as well.

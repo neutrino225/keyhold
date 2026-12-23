@@ -32,7 +32,9 @@ final class AppController {
         monitorPermission()
     }
 
-    /// Locking is refused unless the tap is running, so the window never lies.
+    /// Locks or unlocks without the ⌘ + ⌘ hold. The window only offers Unlock;
+    /// this is otherwise used by the end-to-end test. Locking is refused unless
+    /// the tap is running, so the window never lies.
     func toggleLock() {
         if lock.isLocked {
             lock.unlock()
@@ -100,6 +102,8 @@ final class AppController {
                 window.level = .normal
             }
         }
+        // Felt only with a finger on the trackpad; harmless otherwise.
+        NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         if preferences.playSounds {
             NSSound(named: isLocked ? "Tink" : "Pop")?.play()
         }
@@ -120,7 +124,7 @@ final class AppController {
         let interval: TimeInterval
         switch phase {
         case .idle: return
-        case .arming, .disarming: interval = 1.0 / 30
+        case .arming, .disarming: interval = 1.0 / 60
         case .locked: interval = 0.25
         }
         let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in

@@ -69,11 +69,13 @@ enum SelfTest {
 
             // Lock with the chord.
             holdCommands()
-            await wait(0.2)
-            check("chord: not locked before 0.4 s", !lock.isLocked)
-            await wait(0.45)
+            check("both ⌘ keys show as pressed", lock.leftCommandDown && lock.rightCommandDown)
+            await wait(1.5)
+            check("chord: not locked before 2 s", !lock.isLocked)
+            await wait(0.7)
             check("chord: locked after holding both ⌘", lock.isLocked)
             releaseCommands()
+            check("keys show as released", !lock.leftCommandDown && !lock.rightCommandDown)
             await wait(0.3)
             check("window comes forward while locked", controller.mainWindow?.isVisible == true && controller.mainWindow?.level == .floating)
 
@@ -93,22 +95,22 @@ enum SelfTest {
 
             // Things that must not unlock.
             holdCommands()
-            await wait(0.15)
+            await wait(1.0)
             releaseCommands()
-            await wait(0.5)
+            await wait(1.3)
             check("locked: a short ⌘ + ⌘ tap does not unlock", lock.isLocked)
 
             holdCommands()
             await wait(0.1)
             await pressProbe(flags: command | leftBit | rightBit)
-            await wait(0.6)
+            await wait(2.2)
             check("locked: ⌘ + ⌘ with another key does not unlock", lock.isLocked)
             releaseCommands()
             await wait(0.2)
 
             // Unlock with the chord.
             holdCommands()
-            await wait(0.65)
+            await wait(2.2)
             check("chord: unlocked after holding both ⌘", !lock.isLocked)
             releaseCommands()
             await wait(0.6)
@@ -120,7 +122,7 @@ enum SelfTest {
             // Menu item, then the Unlock button.
             controller.toggleLock()
             await wait(0.4)
-            check("Lock Keyboard button and menu item lock", lock.isLocked)
+            check("locks without the hold when asked directly", lock.isLocked)
             if let button = controller.mainWindow?.contentView.flatMap({ Self.findButton(in: $0, depth: 0) }) {
                 _ = button.accessibilityPerformPress()
                 await wait(0.3)

@@ -40,32 +40,23 @@ struct MainView: View {
 
     // MARK: - Hero
 
-    @ViewBuilder
+    /// The ring fills while both keys are held to lock, and drains from full
+    /// while they are held to unlock.
     private var hero: some View {
-        switch screen {
-        case .setup, .ready:
-            KeycapPair(size: 64, isPressed: lock.phase == .arming)
-        case .locked:
-            lockBadge
+        let isLocked = screen == .locked
+        let progress: Double = switch lock.phase {
+        case .arming: lock.holdProgress
+        case .disarming: 1 - lock.holdProgress
+        case .locked: 1
+        case .idle: isLocked ? 1 : 0
         }
-    }
-
-    private var lockBadge: some View {
-        ZStack {
-            Circle()
-                .fill(Theme.wash)
-            Circle()
-                .trim(from: 0, to: lock.phase == .disarming ? lock.holdProgress : 0)
-                .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Image(systemName: "lock.fill")
-                .font(.system(size: 30, weight: .semibold))
-                .foregroundStyle(Color.accentColor)
-                // A constant value never triggers the bounce.
-                .symbolEffect(.bounce, value: reduceMotion ? 0 : lock.blockedCount)
-        }
-        .frame(width: 76, height: 76)
-        .accessibilityHidden(true)
+        return CommandRing(
+            leftPressed: lock.leftCommandDown,
+            rightPressed: lock.rightCommandDown,
+            progress: progress,
+            isLocked: isLocked
+        )
+        .animation(reduceMotion ? nil : .snappy, value: isLocked)
     }
 
     // MARK: - Heading
@@ -92,8 +83,8 @@ struct MainView: View {
     private var message: String {
         switch screen {
         case .setup: "Lock your keyboard, give it a proper clean, and pick up right where you left off."
-        case .ready: "Hold both ⌘ keys to lock your keyboard. Hold them again when you're done."
-        case .locked: "Clean away. Hold both ⌘ keys when you're done."
+        case .ready: "Hold both ⌘ keys for two seconds to lock your keyboard. Do the same again when you're done."
+        case .locked: "Clean away. Hold both ⌘ keys for two seconds to unlock."
         }
     }
 
@@ -132,15 +123,10 @@ struct MainView: View {
 
     private var readyCard: some View {
         @Bindable var preferences = controller.preferences
-        return VStack(spacing: 14) {
-            primaryButton("Lock Keyboard") { controller.toggleLock() }
-
-            Picker("Unlock automatically", selection: $preferences.autoUnlock) {
-                ForEach(AutoUnlock.allCases) { option in
-                    Text(option.title).tag(option)
-                }
+        return Picker("Unlock automatically", selection: $preferences.autoUnlock) {
+            ForEach(AutoUnlock.allCases) { option in
+                Text(option.title).tag(option)
             }
-            .font(.callout)
         }
         .cardStyle()
     }

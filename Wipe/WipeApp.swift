@@ -16,13 +16,6 @@ struct WipeApp: App {
         .restorationBehavior(.disabled)
         .commands {
             CommandGroup(replacing: .newItem) {}
-            CommandMenu("Keyboard") {
-                Button(delegate.controller.lock.isLocked ? "Unlock Keyboard" : "Lock Keyboard") {
-                    delegate.controller.toggleLock()
-                }
-                .keyboardShortcut("l")
-                .disabled(!delegate.controller.isTrusted)
-            }
         }
 
         Settings {

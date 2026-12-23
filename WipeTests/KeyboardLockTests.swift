@@ -8,7 +8,7 @@ private final class FakeClock {
 final class KeyboardLockTests: XCTestCase {
     private let clock = FakeClock()
     /// Slightly over the hold duration, to stay clear of floating-point error.
-    private let hold = 0.41
+    private let hold = 2.01
 
     private func makeLock(autoUnlock: Double? = nil) -> KeyboardLock {
         KeyboardLock(autoUnlockDelay: autoUnlock) { [clock] in clock.time }
@@ -40,9 +40,9 @@ final class KeyboardLockTests: XCTestCase {
 
         pressBoth(lock)
         XCTAssertEqual(lock.phase, .disarming)
-        advance(0.2, lock)
+        advance(1, lock)
         XCTAssertEqual(lock.holdProgress, 0.5, accuracy: 0.001)
-        advance(0.21, lock)
+        advance(1.01, lock)
         XCTAssertEqual(lock.phase, .idle)
     }
 

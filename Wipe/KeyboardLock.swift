@@ -25,6 +25,10 @@ final class KeyboardLock {
     /// Progress of the ⌘ + ⌘ hold, from 0 to 1.
     private(set) var holdProgress = 0.0
 
+    /// Whether each ⌘ key is held right now, so the window can show it pressed.
+    private(set) var leftCommandDown = false
+    private(set) var rightCommandDown = false
+
     var isLocked: Bool { phase == .locked || phase == .disarming }
 
     /// Auto-unlock delay, or `nil` for never. Changing it while locked applies
@@ -111,6 +115,9 @@ final class KeyboardLock {
     /// Derives the published values, writing only what changed.
     private func refresh() {
         let time = now()
+
+        if detector.leftDown != leftCommandDown { leftCommandDown = detector.leftDown }
+        if detector.rightDown != rightCommandDown { rightCommandDown = detector.rightDown }
 
         let progress = detector.progress(at: time)
         if progress != holdProgress { holdProgress = progress }
