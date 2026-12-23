@@ -1,20 +1,39 @@
 import SwiftUI
 
-/// Shared visual pieces. The look is deliberately quiet: system surfaces, one
-/// accent colour, rounded type for headings, and a keycap motif.
+/// Shared visual pieces. The look is monochrome: system surfaces, ink that is
+/// near-black in light mode and near-white in dark mode, and a keycap motif.
 enum Theme {
+    /// The one strong colour: text colour, so it flips with the appearance.
+    static let ink = Color.primary
+    /// What sits on top of ink.
+    static let onInk = Color(nsColor: .windowBackgroundColor)
     /// Soft tint used behind symbols and inside cards.
-    static let wash = Color.accentColor.opacity(0.12)
+    static let wash = Color.primary.opacity(0.07)
+}
+
+/// The one solid button of a screen.
+struct SolidButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Theme.onInk)
+            .padding(.vertical, 8)
+            .background(Theme.ink.opacity(configuration.isPressed ? 0.75 : 1), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .opacity(isEnabled ? 1 : 0.4)
+            .contentShape(Rectangle())
+    }
 }
 
 extension Font {
-    /// Rounded headings give the app its friendly voice; body text stays standard.
-    static let friendlyTitle = Font.system(.title, design: .rounded, weight: .semibold)
-    static let friendlyHeadline = Font.system(.title2, design: .rounded, weight: .semibold)
+    /// Headings are bold system type; body text stays standard.
+    static let friendlyTitle = Font.system(.title, weight: .bold)
+    static let friendlyHeadline = Font.system(.title2, weight: .bold)
 }
 
 /// A single ⌘ key, drawn the way it looks on the keyboard. When pressed it
-/// sinks onto its edge and fills with the accent colour.
+/// sinks onto its edge and fills with ink.
 struct Keycap: View {
     var size: CGFloat = 60
     var isPressed = false
@@ -25,16 +44,16 @@ struct Keycap: View {
         ZStack {
             // The key's edge, peeking out below its top face.
             shape
-                .fill(Color.accentColor.opacity(0.28))
+                .fill(Theme.ink.opacity(0.22))
                 .offset(y: travel)
             ZStack {
                 shape
-                    .fill(isPressed ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color(nsColor: .controlBackgroundColor)))
+                    .fill(isPressed ? AnyShapeStyle(Theme.ink) : AnyShapeStyle(Color(nsColor: .controlBackgroundColor)))
                 shape
-                    .strokeBorder(Color.accentColor.opacity(0.35), lineWidth: 1)
+                    .strokeBorder(Theme.ink.opacity(0.3), lineWidth: 1)
                 Image(systemName: "command")
-                    .font(.system(size: size * 0.36, weight: .semibold, design: .rounded))
-                    .foregroundStyle(isPressed ? AnyShapeStyle(.white) : AnyShapeStyle(Color.accentColor))
+                    .font(.system(size: size * 0.36, weight: .semibold))
+                    .foregroundStyle(isPressed ? AnyShapeStyle(Theme.onInk) : AnyShapeStyle(Theme.ink))
             }
             .offset(y: isPressed ? travel : 0)
         }
@@ -63,7 +82,7 @@ struct CommandRing: View {
                 .stroke(Theme.wash, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: progress)
-                .stroke(Color.accentColor, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .stroke(Theme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
 
             HStack(spacing: 12) {
@@ -74,9 +93,9 @@ struct CommandRing: View {
             if isLocked {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.onInk)
                     .frame(width: 30, height: 30)
-                    .background(Color.accentColor, in: Circle())
+                    .background(Theme.ink, in: Circle())
                     .overlay(Circle().strokeBorder(Color(nsColor: .windowBackgroundColor), lineWidth: 3))
                     .offset(y: diameter / 2)
                     .transition(.scale.combined(with: .opacity))
@@ -92,7 +111,7 @@ struct CommandRing: View {
 struct SymbolBadge: View {
     let systemName: String
     var diameter: CGFloat = 40
-    var tint = Color.accentColor
+    var tint = Color.primary
 
     var body: some View {
         Image(systemName: systemName)

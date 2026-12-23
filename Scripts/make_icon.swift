@@ -67,24 +67,24 @@ func symbol(_ name: String, pointSize: CGFloat, weight: NSFont.Weight, center: C
     context.restoreGState()
 }
 
-let iris = color(0.345, 0.337, 0.839)
+let ink = color(0.07, 0.07, 0.07)
 
 // The standard macOS icon grid: an 824 pt rounded square with a soft shadow.
 let tile = rounded(CGRect(x: 100, y: 100, width: 824, height: 824), 186)
 context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0.1, 0.1, 0.35, 0.3))
-fill(tile, iris)
+context.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0, 0, 0, 0.3))
+fill(tile, ink)
 context.restoreGState()
-gradientFill(tile, top: color(0.66, 0.68, 1.0), bottom: iris)
+gradientFill(tile, top: color(0.24, 0.24, 0.24), bottom: ink)
 
-// One ⌘ keycap: a lavender edge with a white top face.
+// One ⌘ keycap: a grey edge with a white top face.
 let face = CGRect(x: 302, y: 322, width: 420, height: 420)
 context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -20), blur: 44, color: color(0.12, 0.1, 0.4, 0.35))
-fill(rounded(face.offsetBy(dx: 0, dy: -34), 104), color(0.80, 0.81, 0.98))
+context.setShadow(offset: CGSize(width: 0, height: -20), blur: 44, color: color(0, 0, 0, 0.45))
+fill(rounded(face.offsetBy(dx: 0, dy: -34), 104), color(0.62, 0.62, 0.62))
 context.restoreGState()
 fill(rounded(face, 104), color(1, 1, 1))
-symbol("command", pointSize: 210, weight: .semibold, center: CGPoint(x: face.midX, y: face.midY), iris)
+symbol("command", pointSize: 210, weight: .semibold, center: CGPoint(x: face.midX, y: face.midY), ink)
 
 // Two sparkles: it's clean.
 symbol("sparkle", pointSize: 120, weight: .bold, center: CGPoint(x: 792, y: 790), color(1, 1, 1))

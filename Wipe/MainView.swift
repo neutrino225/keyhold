@@ -150,8 +150,7 @@ struct MainView: View {
             Text(title)
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(SolidButtonStyle())
         .keyboardShortcut(.defaultAction)
     }
 
