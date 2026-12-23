@@ -1,14 +1,14 @@
 # Wipe
 
-A menu bar app that locks the keyboard so you can clean it. Hold **both ⌘ keys**
-for a moment to lock, and again to unlock. The mouse and trackpad keep working.
+Locks the keyboard so you can clean it. Open Wipe, hold **both ⌘ keys** for a
+moment to lock, and again to unlock. Quit it when you're done; nothing stays
+running in the background. The mouse and trackpad keep working throughout.
 
 Requires macOS 26, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ## Build and test
 
 ```sh
-cd apps/Wipe
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 xcodegen generate
 xcodebuild -project Wipe.xcodeproj -scheme Wipe -configuration Debug -derivedDataPath build build
@@ -25,7 +25,7 @@ Tests compile the lock logic directly and never launch the app or create an even
 open build/Build/Products/Debug/Wipe.app
 ```
 
-Wipe has no Dock icon; look for the keyboard symbol in the menu bar.
+Wipe is one window. Closing it quits the app.
 
 ## Grant Accessibility access
 
@@ -39,7 +39,7 @@ with the − button and add it again (or run `tccutil reset Accessibility local.
 
 ## Getting the keyboard back
 
-Hold both ⌘ keys, click **Unlock** on the panel, use the menu bar item, or wait
+Hold both ⌘ keys, click **Unlock** in the window, or wait
 for auto-unlock (2 minutes by default). Quitting or force-quitting Wipe also
 returns the keyboard, as does putting the Mac to sleep.
 

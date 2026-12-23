@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import ServiceManagement
 
 /// How long the keyboard stays locked before unlocking itself.
 enum AutoUnlock: Int, CaseIterable, Identifiable {
@@ -25,7 +24,7 @@ enum AutoUnlock: Int, CaseIterable, Identifiable {
     }
 }
 
-/// User preferences, persisted in `UserDefaults`, plus the login item.
+/// User preferences, persisted in `UserDefaults`.
 @MainActor
 @Observable
 final class Preferences {
@@ -45,8 +44,6 @@ final class Preferences {
         didSet { UserDefaults.standard.set(playSounds, forKey: Key.playSounds) }
     }
 
-    private(set) var launchesAtLogin = SMAppService.mainApp.status == .enabled
-
     @ObservationIgnored var onAutoUnlockChange: ((AutoUnlock) -> Void)?
 
     init() {
@@ -57,19 +54,5 @@ final class Preferences {
         ])
         autoUnlock = AutoUnlock(rawValue: defaults.integer(forKey: Key.autoUnlock)) ?? .twoMinutes
         playSounds = defaults.bool(forKey: Key.playSounds)
-    }
-
-    /// Registers or removes the login item.
-    func setLaunchesAtLogin(_ enabled: Bool) throws {
-        defer { launchesAtLogin = SMAppService.mainApp.status == .enabled }
-        if enabled {
-            try SMAppService.mainApp.register()
-            // macOS can require the user to approve the item by hand.
-            if SMAppService.mainApp.status == .requiresApproval {
-                SMAppService.openSystemSettingsLoginItems()
-            }
-        } else {
-            try SMAppService.mainApp.unregister()
-        }
     }
 }

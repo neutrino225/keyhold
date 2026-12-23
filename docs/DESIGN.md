@@ -35,6 +35,12 @@ Working names; both are easy to change (one string in `project.yml`).
 
 ## 1. Wipe — keyboard lock
 
+> **Superseded for Wipe:** Wipe is no longer a menu bar app. It is a normal
+> open-and-quit app with one window and three screens (set up, ready, locked);
+> closing the window quits. There is no menu bar item, no floating HUD and no
+> Launch at Login. The menu bar, HUD and onboarding-window details below are
+> kept for history only.
+
 ### What it does
 
 Hold **both ⌘ keys** and the keyboard stops responding. Clean it. Hold both ⌘

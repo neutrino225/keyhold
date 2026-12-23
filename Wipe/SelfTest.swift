@@ -7,7 +7,7 @@ import SwiftUI
 ///
 /// Wipe posts synthetic key events into the system and watches, with a second
 /// listen-only tap at the far end of the event stream, which of them survive its
-/// own blocking tap. That exercises the real tap, lock, HUD and timers; the only
+/// own blocking tap. That exercises the real tap, lock, window and timers; the only
 /// part it cannot cover is the physical keyboard.
 ///
 /// Run with `Scripts/e2e.sh`. The probe key is F19, which no app acts on.
@@ -75,7 +75,7 @@ enum SelfTest {
             check("chord: locked after holding both ⌘", lock.isLocked)
             releaseCommands()
             await wait(0.3)
-            check("HUD is shown while locked", controller.hudPanel?.isVisible == true)
+            check("window comes forward while locked", controller.mainWindow?.isVisible == true && controller.mainWindow?.level == .floating)
 
             // Keys are swallowed.
             observer.reset()
@@ -112,21 +112,21 @@ enum SelfTest {
             check("chord: unlocked after holding both ⌘", !lock.isLocked)
             releaseCommands()
             await wait(0.6)
-            check("HUD is hidden after unlock", controller.hudPanel?.isVisible == false)
+            check("window returns to normal after unlock", controller.mainWindow?.level == .normal)
             observer.reset()
             await pressProbe()
             check("unlocked again: key reaches apps", observer.probeDowns == 1)
 
-            // Menu item, then the HUD's Unlock button.
+            // Menu item, then the Unlock button.
             controller.toggleLock()
             await wait(0.4)
-            check("menu: Lock Keyboard locks", lock.isLocked)
-            if let button = controller.hudPanel?.contentView.flatMap({ Self.findButton(in: $0, depth: 0) }) {
+            check("Lock Keyboard button and menu item lock", lock.isLocked)
+            if let button = controller.mainWindow?.contentView.flatMap({ Self.findButton(in: $0, depth: 0) }) {
                 _ = button.accessibilityPerformPress()
                 await wait(0.3)
-                check("HUD: Unlock button unlocks", !lock.isLocked)
+                check("window: Unlock button unlocks", !lock.isLocked)
             } else {
-                note("SKIP HUD: Unlock button not found through accessibility")
+                note("SKIP window: Unlock button not found through accessibility")
             }
             lock.unlock()
 
@@ -251,24 +251,22 @@ enum SelfTest {
         static func write(controller: AppController, to directory: URL) {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let lock = controller.lock
+            for (suffix, name) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
+                let appearance = NSAppearance(named: name)
+                render(MainView(controller: controller, forcedScreen: .setup), appearance, directory.appending(path: "1-setup-\(suffix).png"))
+                render(MainView(controller: controller, forcedScreen: .ready), appearance, directory.appending(path: "2-ready-\(suffix).png"))
+            }
             lock.autoUnlockDelay = 102
             lock.lock()
             for _ in 0..<128 { _ = lock.handle(.keyDown(code: 0, isRepeat: false)) }
-            let presentation = HUDPresentation()
-            presentation.isPresented = true
-
             for (suffix, name) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
-                let appearance = NSAppearance(named: name)
-                render(OnboardingView(controller: controller), appearance, directory.appending(path: "onboarding-\(suffix).png"))
-                render(
-                    LockHUDView(lock: lock, presentation: presentation).frame(width: 400, height: 440),
-                    appearance, directory.appending(path: "hud-\(suffix).png")
-                )
+                render(MainView(controller: controller, forcedScreen: .locked), NSAppearance(named: name), directory.appending(path: "3-locked-\(suffix).png"))
             }
+            render(SettingsView(preferences: controller.preferences), NSAppearance(named: .aqua), directory.appending(path: "4-settings-light.png"))
         }
 
         private static func render(_ view: some View, _ appearance: NSAppearance?, _ url: URL) {
-            let host = NSHostingView(rootView: view)
+            let host = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
             host.appearance = appearance
             let size = host.fittingSize
             let window = NSWindow(

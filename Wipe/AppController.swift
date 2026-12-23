@@ -1,7 +1,7 @@
 import AppKit
 import Observation
 
-/// Connects the lock to the event tap, the HUD, sounds and permission changes.
+/// Connects the lock to the event tap, the window, sounds and permission changes.
 @MainActor
 @Observable
 final class AppController {
@@ -10,7 +10,6 @@ final class AppController {
     private(set) var isTrusted = Permissions.isTrusted
 
     @ObservationIgnored private var tap: EventTap?
-    @ObservationIgnored private var hud: LockHUDPanel?
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var permissionMonitor: Task<Void, Never>?
 
@@ -23,7 +22,6 @@ final class AppController {
     }
 
     func start() {
-        hud = LockHUDPanel(lock: lock)
         tap = EventTap(
             handler: { [lock] in lock.handle($0) },
             onInterruption: { [lock] in lock.resetChord() }
@@ -34,7 +32,7 @@ final class AppController {
         monitorPermission()
     }
 
-    /// Locking is refused unless the tap is running, so the HUD never lies.
+    /// Locking is refused unless the tap is running, so the window never lies.
     func toggleLock() {
         if lock.isLocked {
             lock.unlock()
@@ -46,8 +44,12 @@ final class AppController {
     #if DEBUG
     /// State the end-to-end self-test inspects. Debug builds only.
     var isTapRunning: Bool { tap?.isRunning == true }
-    var hudPanel: LockHUDPanel? { hud }
     #endif
+
+    /// The app's single window.
+    var mainWindow: NSWindow? {
+        NSApp.windows.first { $0.identifier?.rawValue.contains(MainView.windowID) == true }
+    }
 
     // MARK: - Permission
 
@@ -89,10 +91,16 @@ final class AppController {
     }
 
     private func presentLockState(_ isLocked: Bool) {
-        if isLocked {
-            hud?.show()
-        } else {
-            hud?.hide()
+        if let window = mainWindow {
+            if isLocked {
+                // The window is the way out, so bring it where it can be clicked.
+                if window.isMiniaturized { window.deminiaturize(nil) }
+                window.level = .floating
+                NSApp.activate()
+                window.makeKeyAndOrderFront(nil)
+            } else {
+                window.level = .normal
+            }
         }
         if preferences.playSounds {
             NSSound(named: isLocked ? "Tink" : "Pop")?.play()
