@@ -47,3 +47,17 @@ returns the keyboard, as does putting the Mac to sleep.
 
 The Touch ID / power button and keys typed while macOS secure input is on
 (password fields) can't be intercepted by any app.
+
+## End-to-end test
+
+Debug builds include a self-test that drives the real event tap: Wipe posts
+synthetic key events (F19 and the two ⌘ keys) and checks, with a second
+listen-only tap, which ones get through.
+
+```sh
+Scripts/e2e.sh
+```
+
+Wipe needs Accessibility access first. The run takes about 15 seconds and
+locks the keyboard for a few seconds at a time. It cannot cover the physical
+keyboard, so try the real ⌘ + ⌘ hold once by hand as well.

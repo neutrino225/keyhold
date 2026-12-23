@@ -43,6 +43,12 @@ final class AppController {
         }
     }
 
+    #if DEBUG
+    /// State the end-to-end self-test inspects. Debug builds only.
+    var isTapRunning: Bool { tap?.isRunning == true }
+    var hudPanel: LockHUDPanel? { hud }
+    #endif
+
     // MARK: - Permission
 
     private func monitorPermission() {

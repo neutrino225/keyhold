@@ -1,4 +1,5 @@
 // Draws the 1024 px app icon. Usage: swift make_icon.swift <output.png>
+import AppKit
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -45,63 +46,49 @@ func gradientFill(_ path: CGPath, top: CGColor, bottom: CGColor) {
     context.restoreGState()
 }
 
+/// Fills an SF Symbol, centred on `center`, in a single colour.
+func symbol(_ name: String, pointSize: CGFloat, weight: NSFont.Weight, center: CGPoint, _ tint: CGColor) {
+    let configuration = NSImage.SymbolConfiguration(pointSize: pointSize, weight: weight)
+    guard
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+            .withSymbolConfiguration(configuration)
+    else { fatalError("missing symbol \(name)") }
+    var rect = CGRect(
+        x: center.x - image.size.width / 2, y: center.y - image.size.height / 2,
+        width: image.size.width, height: image.size.height
+    )
+    guard let mask = image.cgImage(forProposedRect: &rect, context: nil, hints: nil) else {
+        fatalError("could not rasterise \(name)")
+    }
+    context.saveGState()
+    context.clip(to: rect, mask: mask)
+    context.setFillColor(tint)
+    context.fill(rect)
+    context.restoreGState()
+}
+
+let iris = color(0.345, 0.337, 0.839)
+
 // The standard macOS icon grid: an 824 pt rounded square with a soft shadow.
 let tile = rounded(CGRect(x: 100, y: 100, width: 824, height: 824), 186)
 context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0, 0, 0, 0.3))
-fill(tile, color(0.1, 0.4, 0.7))
+context.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0.1, 0.1, 0.35, 0.3))
+fill(tile, iris)
 context.restoreGState()
-gradientFill(tile, top: color(0.30, 0.80, 0.92), bottom: color(0.16, 0.27, 0.72))
+gradientFill(tile, top: color(0.66, 0.68, 1.0), bottom: iris)
 
-// Keyboard body.
-let body = CGRect(x: 192, y: 322, width: 640, height: 380)
+// One ⌘ keycap: a lavender edge with a white top face.
+let face = CGRect(x: 302, y: 322, width: 420, height: 420)
 context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -18), blur: 36, color: color(0, 0.05, 0.25, 0.35))
-fill(rounded(body, 56), color(1, 1, 1))
+context.setShadow(offset: CGSize(width: 0, height: -20), blur: 44, color: color(0.12, 0.1, 0.4, 0.35))
+fill(rounded(face.offsetBy(dx: 0, dy: -34), 104), color(0.80, 0.81, 0.98))
 context.restoreGState()
+fill(rounded(face, 104), color(1, 1, 1))
+symbol("command", pointSize: 210, weight: .semibold, center: CGPoint(x: face.midX, y: face.midY), iris)
 
-// Three rows of keys, then ⌘ keys either side of the space bar.
-let keyColor = color(0.19, 0.33, 0.68, 0.85)
-let accentKey = color(0.13, 0.62, 0.82)
-let gap: CGFloat = 18
-let keyHeight: CGFloat = 66
-let inner = body.insetBy(dx: 38, dy: 32)
-for (row, count) in [8, 7, 6].enumerated() {
-    let width = (inner.width - gap * CGFloat(count - 1)) / CGFloat(count)
-    let y = inner.maxY - keyHeight - CGFloat(row) * (keyHeight + gap)
-    for index in 0..<count {
-        let x = inner.minX + CGFloat(index) * (width + gap)
-        fill(rounded(CGRect(x: x, y: y, width: width, height: keyHeight), 16), keyColor)
-    }
-}
-let commandWidth: CGFloat = 112
-let spaceWidth = inner.width - 2 * (commandWidth + gap)
-for (x, width, tint) in [
-    (inner.minX, commandWidth, accentKey),
-    (inner.minX + commandWidth + gap, spaceWidth, keyColor),
-    (inner.maxX - commandWidth, commandWidth, accentKey),
-] {
-    fill(rounded(CGRect(x: x, y: inner.minY, width: width, height: keyHeight), 16), tint)
-}
-
-// Lock badge, lower right.
-let center = CGPoint(x: 742, y: 318)
-let badge = CGPath(ellipseIn: CGRect(x: center.x - 134, y: center.y - 134, width: 268, height: 268), transform: nil)
-context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -12), blur: 30, color: color(0, 0.03, 0.2, 0.45))
-fill(badge, color(1, 0.62, 0.15))
-context.restoreGState()
-gradientFill(badge, top: color(1.0, 0.76, 0.26), bottom: color(0.96, 0.49, 0.10))
-
-context.setStrokeColor(color(1, 1, 1))
-context.setLineWidth(24)
-context.setLineCap(.round)
-context.move(to: CGPoint(x: center.x - 44, y: center.y + 4))
-context.addLine(to: CGPoint(x: center.x - 44, y: center.y + 32))
-context.addArc(center: CGPoint(x: center.x, y: center.y + 32), radius: 44, startAngle: .pi, endAngle: 0, clockwise: true)
-context.addLine(to: CGPoint(x: center.x + 44, y: center.y + 4))
-context.strokePath()
-fill(rounded(CGRect(x: center.x - 70, y: center.y - 74, width: 140, height: 102), 24), color(1, 1, 1))
+// Two sparkles: it's clean.
+symbol("sparkle", pointSize: 120, weight: .bold, center: CGPoint(x: 792, y: 790), color(1, 1, 1))
+symbol("sparkle", pointSize: 56, weight: .bold, center: CGPoint(x: 236, y: 276), color(1, 1, 1, 0.9))
 
 guard
     let image = context.makeImage(),

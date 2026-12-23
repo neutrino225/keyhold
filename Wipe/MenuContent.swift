@@ -37,7 +37,7 @@ struct MenuContent: View {
         Divider()
 
         if !controller.isTrusted {
-            Button("Accessibility Access…") {
+            Button("Finish Setting Up Wipe…") {
                 NSApp.activate()
                 openWindow(id: OnboardingView.windowID)
             }
@@ -60,10 +60,10 @@ struct MenuContent: View {
 
     private func showAbout() {
         let limits = """
-            Hold both ⌘ keys to lock or unlock the keyboard.
+            Hold both ⌘ keys to lock your keyboard, and again to unlock it.
 
-            Some input can't be blocked by any app: the Touch ID / power button, \
-            and keys typed while macOS secure input is on, such as in password fields.
+            A few things no app can pause: Touch ID, the power button, and \
+            typing in password fields that macOS protects.
             """
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = .center

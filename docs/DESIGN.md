@@ -329,6 +329,36 @@ platform styling. Where this section differs from the text above, this wins.
 - Under it two short reassurance lines with symbols: "Why it's needed" and "You're in control — remove access any time in System Settings" (Spotify permission primer).
 - One primary button only.
 
+## Look and voice (supersedes earlier palette and copy)
+
+The first pass read as generic. The direction now is **minimal and friendly**:
+quiet system surfaces, one soft accent, rounded headings, and copy that sounds
+like a helpful person rather than a system dialog.
+
+**Colour**
+- One accent, iris: `#5856D6` light, `#9DA0FF` dark, set as the asset-catalog AccentColor. Everything tinted uses `Color.accentColor`.
+- A "wash" — the accent at 12% — sits behind symbols and inside cards. No other fills, no gradients in the UI, no borders except at Increase Contrast.
+- Green, orange and red appear only as status, always with a symbol and a word.
+
+**Type**
+- Headings in SF Rounded, semibold (`.system(.title, design: .rounded, weight: .semibold)`). Body, tables and controls stay in standard SF.
+- Numbers use monospaced digits.
+
+**Shape and space**
+- Cards are 18 pt continuous rounded rectangles filled with the wash. Symbols sit in a soft circular badge. Generous padding; one idea per card.
+- One primary button per screen, full width inside its card.
+
+**Voice**
+- Say what happens in plain words, second person, present tense: "Lock your keyboard, give it a proper clean, and pick up right where you left off."
+- Warm but never cute: no exclamation marks, no jokes, no jargon ("pause your keys", not "intercept key events").
+- Headlines in sentence case ("Keyboard locked", "You're all set"). Menu items and buttons keep Apple's title case ("Open Settings", "Lock Keyboard").
+- Reassure where a person might hesitate: "Wipe never records or sends what you type."
+- For Sweep: lead with the benefit and the number ("Free up 14.2 GB"), explain cost honestly ("You'll need to reinstall packages next time you open this project"), and never alarm.
+
+**Motifs**
+- Wipe: the ⌘ keycap — two of them in onboarding, one on the app icon with a sparkle.
+- Sweep: the same tile, wash and rounded headings; its icon uses the same iris tile with a sparkle so the two read as a pair.
+
 ## Build order
 
 1. Wipe — small, one agent.

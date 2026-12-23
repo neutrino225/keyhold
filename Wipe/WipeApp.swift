@@ -27,6 +27,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         controller.start()
+        #if DEBUG
+        SelfTest.runIfRequested(controller: controller)
+        #endif
     }
 }
 

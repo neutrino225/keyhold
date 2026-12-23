@@ -24,6 +24,12 @@ final class LockHUDPanel {
         }
     }
 
+    #if DEBUG
+    /// For the end-to-end self-test.
+    var isVisible: Bool { panel?.isVisible == true }
+    var contentView: NSView? { panel?.contentView }
+    #endif
+
     func show() {
         dismissal?.cancel()
         let panel = panel ?? makePanel()

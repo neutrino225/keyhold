@@ -34,35 +34,40 @@ struct LockHUDView: View {
     }
 
     private var card: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 18) {
             symbol
 
-            VStack(spacing: 4) {
-                Text("Keyboard Locked")
-                    .font(.title2.bold())
-                Text("Hold both ⌘ keys to unlock")
+            VStack(spacing: 6) {
+                Text("Keyboard locked")
+                    .font(.friendlyHeadline)
+                Text("Clean away.\nHold both ⌘ keys when you're done.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
-            VStack(spacing: 4) {
-                Text(blockedText)
-                if let seconds = lock.secondsRemaining {
-                    Text("Unlocks in \(countdown(seconds))")
-                        .foregroundStyle(.secondary)
-                }
+            if let status {
+                Text(status)
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
             }
-            .font(.body.monospacedDigit())
 
-            Button("Unlock") { lock.unlock() }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .padding(.top, 4)
-                .accessibilityLabel("Unlock keyboard")
+            Button {
+                lock.unlock()
+            } label: {
+                Text("Unlock")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            .controlSize(.large)
+            .accessibilityLabel("Unlock keyboard")
         }
         .multilineTextAlignment(.center)
-        .padding(24)
-        .frame(width: 320)
+        .padding(.horizontal, 28)
+        .padding(.top, 30)
+        .padding(.bottom, 24)
+        .frame(width: 300)
         .glassEffect(.regular, in: Self.shape)
         .overlay {
             if contrast == .increased {
@@ -74,23 +79,34 @@ struct LockHUDView: View {
     private var symbol: some View {
         ZStack {
             Circle()
+                .fill(Theme.wash)
+            Circle()
                 .trim(from: 0, to: lock.phase == .disarming ? lock.holdProgress : 0)
                 .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 .rotationEffect(.degrees(-90))
 
             Image(systemName: "lock.fill")
-                .symbolRenderingMode(.hierarchical)
-                .font(.largeTitle)
+                .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(Color.accentColor)
                 // A constant value never triggers the bounce.
                 .symbolEffect(.bounce, value: reduceMotion ? 0 : lock.blockedCount)
         }
-        .frame(width: 72, height: 72)
+        .frame(width: 76, height: 76)
         .accessibilityHidden(true)
     }
 
-    private var blockedText: AttributedString {
-        AttributedString(localized: "^[\(lock.blockedCount) keystroke](inflect: true) blocked")
+    /// "128 key presses caught · unlocks in 1:42", with whichever parts apply.
+    private var status: String? {
+        var parts: [String] = []
+        let count = lock.blockedCount
+        if count > 0 {
+            parts.append(count == 1 ? "1 key press caught" : "\(count) key presses caught")
+        }
+        if let seconds = lock.secondsRemaining {
+            let phrase = "unlocks in \(countdown(seconds))"
+            parts.append(parts.isEmpty ? phrase.prefix(1).uppercased() + phrase.dropFirst() : phrase)
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: "  ·  ")
     }
 
     private func countdown(_ seconds: Int) -> String {
