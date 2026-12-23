@@ -4,74 +4,66 @@
 
 <h1 align="center">Keyhold</h1>
 
-<p align="center">Lock your keyboard so you can clean it.</p>
+<p align="center"><strong>Lock your keyboard so you can clean it.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/neutrino225/keyhold/releases/latest"><strong>Download for Mac</strong></a>
+  &nbsp;·&nbsp; macOS 26 or later &nbsp;·&nbsp; Apple silicon and Intel
+</p>
 
 <p align="center">
   <a href="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml"><img src="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 </p>
 
-Open Keyhold, hold **both ⌘ keys** for two
-seconds to lock, and again to unlock. Quit it when you're done; nothing stays
-running in the background. The mouse and trackpad keep working throughout.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/locked-dark.png">
+    <img src="docs/screenshots/locked-light.png" width="400" alt="Keyhold with the keyboard locked">
+  </picture>
+</p>
 
-Requires macOS 26, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Crumbs under the keys, a smudged trackpad, a cat on the desk. Keyhold switches your keyboard off for
+a moment so you can wipe it down without typing nonsense into whatever is open.
 
-## Build and test
+## How it works
 
-```sh
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodegen generate
-xcodebuild -project Keyhold.xcodeproj -scheme Keyhold -configuration Debug -derivedDataPath build build
-xcodebuild -project Keyhold.xcodeproj -scheme Keyhold -configuration Debug -derivedDataPath build test
-```
+1. Open Keyhold.
+2. Hold **both ⌘ keys** for two seconds. A ring fills as you hold, then the keyboard locks.
+3. Clean. Every key press is caught and counted, and nothing reaches your apps.
+4. Hold both ⌘ keys again, or click **Unlock**, and you're back.
 
-Tests compile the lock logic directly and never launch the app or create an event tap.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ready-dark.png">
+    <img src="docs/screenshots/ready-light.png" width="400" alt="Keyhold ready to lock">
+  </picture>
+</p>
 
-`Scripts/make_icon.sh` regenerates the app icon from `docs/brand/icon.svg`. The logo, colours and
-voice are described in [docs/BRAND.md](docs/BRAND.md).
+## Why it's safe to use
 
-Every push to `main` and every pull request is built and tested by GitHub Actions; the built app
-is attached to each run as a download.
+- **Your mouse and trackpad keep working**, so you can always click Unlock.
+- **It unlocks by itself** after two minutes by default. You can change that or turn it off.
+- **Quitting unlocks.** Closing the window, force-quitting, or putting the Mac to sleep all give the keyboard back.
+- **Nothing runs in the background.** Keyhold is one window. Close it and it's gone.
 
-## Run
+## Install
 
-```sh
-open build/Build/Products/Debug/Keyhold.app
-```
+1. Download `Keyhold.zip` from the [latest release](../../releases/latest) and unzip it.
+2. Drag **Keyhold** into your Applications folder and open it.
+3. The first time, macOS will say it can't check the app, because Keyhold isn't notarised by Apple yet.
+   Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+4. Keyhold asks for **Accessibility** access, which macOS requires for any app that pauses the keyboard.
+   Click **Open Settings**, switch Keyhold on, and you're ready.
 
-Keyhold is one window. Closing it quits the app.
+Keyhold has no account, no analytics and makes no network connections.
 
-## Grant Accessibility access
+## Good to know
 
-On first run, click **Open Settings** and switch Keyhold on under
-System Settings → Privacy & Security → Accessibility. Keyhold notices within a second.
+- The Touch ID and power button can't be blocked by any app, so avoid pressing it while you clean.
+- Keys typed into a password field are protected by macOS and can't be intercepted either.
+- Keyhold only blocks the keyboard. To clean the trackpad or screen, lock the Mac instead.
 
-**You have to do this again after every rebuild that changes the binary.** The app
-is ad-hoc signed, so macOS treats a new build as a different app. If Keyhold is
-listed and switched on but still says access is missing, remove it from the list
-with the − button and add it again (or run `tccutil reset Accessibility local.keyhold.app`).
+## For developers
 
-## Getting the keyboard back
-
-Hold both ⌘ keys, click **Unlock** in the window, or wait
-for auto-unlock (2 minutes by default). Quitting or force-quitting Keyhold also
-returns the keyboard, as does putting the Mac to sleep.
-
-## Limits
-
-The Touch ID / power button and keys typed while macOS secure input is on
-(password fields) can't be intercepted by any app.
-
-## End-to-end test
-
-Debug builds include a self-test that drives the real event tap: Keyhold posts
-synthetic key events (F19 and the two ⌘ keys) and checks, with a second
-listen-only tap, which ones get through.
-
-```sh
-Scripts/e2e.sh
-```
-
-Keyhold needs Accessibility access first. The run takes about 25 seconds and
-locks the keyboard for a few seconds at a time. It cannot cover the physical
-keyboard, so try the real ⌘ + ⌘ hold once by hand as well.
+Keyhold is a small native SwiftUI app with no dependencies. Build steps, tests and the end-to-end
+self-test are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); the brand guide is in [docs/BRAND.md](docs/BRAND.md).
