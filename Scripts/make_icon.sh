@@ -1,12 +1,13 @@
 #!/bin/sh
-# Regenerates every AppIcon size from make_icon.swift.
+# Regenerates every AppIcon size, and the README image, from docs/brand/icon.svg.
 set -eu
 cd "$(dirname "$0")/.."
 set_dir="Keyhold/Assets.xcassets/AppIcon.appiconset"
 mkdir -p "$set_dir"
 master="$set_dir/icon_512x512@2x.png"
 DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}" \
-    xcrun swift Scripts/make_icon.swift "$master"
+    xcrun swift Scripts/make_icon.swift docs/brand/icon.svg "$master"
+sips -z 256 256 "$master" --out docs/brand/icon.png >/dev/null
 
 entries=""
 for points in 16 32 128 256 512; do

@@ -1,6 +1,16 @@
-# Keyhold
+<p align="center">
+  <img src="docs/brand/icon.png" width="128" height="128" alt="Keyhold icon">
+</p>
 
-Locks the keyboard so you can clean it. Open Keyhold, hold **both ⌘ keys** for two
+<h1 align="center">Keyhold</h1>
+
+<p align="center">Lock your keyboard so you can clean it.</p>
+
+<p align="center">
+  <a href="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml"><img src="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+</p>
+
+Open Keyhold, hold **both ⌘ keys** for two
 seconds to lock, and again to unlock. Quit it when you're done; nothing stays
 running in the background. The mouse and trackpad keep working throughout.
 
@@ -17,7 +27,11 @@ xcodebuild -project Keyhold.xcodeproj -scheme Keyhold -configuration Debug -deri
 
 Tests compile the lock logic directly and never launch the app or create an event tap.
 
-`Scripts/make_icon.sh` regenerates the app icon.
+`Scripts/make_icon.sh` regenerates the app icon from `docs/brand/icon.svg`. The logo, colours and
+voice are described in [docs/BRAND.md](docs/BRAND.md).
+
+Every push to `main` and every pull request is built and tested by GitHub Actions; the built app
+is attached to each run as a download.
 
 ## Run
 
