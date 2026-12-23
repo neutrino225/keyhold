@@ -11,20 +11,31 @@ enum Theme {
     static let wash = Color.primary.opacity(0.07)
 }
 
-/// The one solid button of a screen.
+/// The one solid button of a screen. It dims under the pointer and sinks when pressed.
 struct SolidButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.body.weight(.semibold))
-            .foregroundStyle(Theme.onInk)
-            .padding(.vertical, 8)
-            .background(Theme.ink.opacity(configuration.isPressed ? 0.75 : 1), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-            .opacity(isEnabled ? 1 : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
-            .contentShape(Rectangle())
+        Face(configuration: configuration)
+    }
+
+    private struct Face: View {
+        let configuration: ButtonStyleConfiguration
+        @Environment(\.isEnabled) private var isEnabled
+        @State private var isHovered = false
+
+        var body: some View {
+            let fill = configuration.isPressed ? 0.72 : isHovered && isEnabled ? 0.86 : 1
+            configuration.label
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.onInk)
+                .padding(.vertical, 8)
+                .background(Theme.ink.opacity(fill), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .opacity(isEnabled ? 1 : 0.4)
+                .scaleEffect(configuration.isPressed ? 0.98 : 1)
+                .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+                .contentShape(Rectangle())
+                .onHover { isHovered = $0 }
+                .animation(.easeOut(duration: 0.12), value: isHovered)
+        }
     }
 }
 
