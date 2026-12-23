@@ -173,11 +173,11 @@ image, and ~30 GB across npm, pnpm, bun, cargo, `~/.cache`, `~/Library/Caches`.
 │ 􀎞 Overview     │  Git Worktrees                         31 found · 11.8 GB    │
 │                │                                                              │
 │ DEVELOPER      │  ☑  Name               Repo        Status         Age   Size │
-│ 􀙠 Worktrees 11.8│  ☑  fix-auth-flow      Halcyon     ✓ Merged       41d  1.9 GB│
-│ 􀤆 Docker    6.1│  ☑  spike-pricing      giga-ai     ✓ Clean        63d  1.1 GB│
-│ 􀐚 Dependencies │  ☐  feat-export        briefly     ⚠ 3 uncommitted 2d  880 MB│
-│ 􀈕 Caches   14.9│  ☐  wip-onboarding     cueboard    ⚠ Not pushed    9d  640 MB│
-│ 􀤋 Xcode     0.2│  ☑  (missing folder)   portfolio   ✓ Prunable      —     0 KB│
+│ 􀙠 Worktrees 11.8│  ☑  fix-auth-flow      api         ✓ Merged       41d  1.9 GB│
+│ 􀤆 Docker    6.1│  ☑  spike-pricing      web-app     ✓ Clean        63d  1.1 GB│
+│ 􀐚 Dependencies │  ☐  feat-export        notes       ⚠ 3 uncommitted 2d  880 MB│
+│ 􀈕 Caches   14.9│  ☐  wip-onboarding     dashboard   ⚠ Not pushed    9d  640 MB│
+│ 􀤋 Xcode     0.2│  ☑  (missing folder)   site        ✓ Prunable      —     0 KB│
 │                │                                                              │
 │ SYSTEM         │                                                              │
 │ 􀈑 App Caches   │                                                              │
