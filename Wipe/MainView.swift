@@ -35,6 +35,7 @@ struct MainView: View {
         .frame(width: 400)
         .fixedSize(horizontal: false, vertical: true)
         .animation(reduceMotion ? nil : .snappy, value: screen)
+        .background(WindowReader { controller.mainWindow = $0 })
     }
 
     // MARK: - Hero
@@ -202,6 +203,32 @@ struct MainView: View {
             "Wipe never records or sends what you type. You can turn access off at any time in System Settings."
         case .ready, .locked:
             "Your mouse and trackpad keep working, so you can always unlock from this window. Quitting Wipe unlocks too."
+        }
+    }
+}
+
+/// Reports the window a view ends up in. SwiftUI offers no direct way to reach
+/// it, and the controller needs it to bring the window forward when locking.
+private struct WindowReader: NSViewRepresentable {
+    let onChange: @MainActor (NSWindow?) -> Void
+
+    func makeNSView(context: Context) -> NSView { Probe(onChange: onChange) }
+    func updateNSView(_ view: NSView, context: Context) {}
+
+    private final class Probe: NSView {
+        private let onChange: @MainActor (NSWindow?) -> Void
+
+        init(onChange: @escaping @MainActor (NSWindow?) -> Void) {
+            self.onChange = onChange
+            super.init(frame: .zero)
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("not used") }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            onChange(window)
         }
     }
 }

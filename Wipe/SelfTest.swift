@@ -126,7 +126,7 @@ enum SelfTest {
                 await wait(0.3)
                 check("window: Unlock button unlocks", !lock.isLocked)
             } else {
-                note("SKIP window: Unlock button not found through accessibility")
+                note("SKIP window: Unlock button (click it once by hand; the test cannot press it)")
             }
             lock.unlock()
 

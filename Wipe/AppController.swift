@@ -46,10 +46,8 @@ final class AppController {
     var isTapRunning: Bool { tap?.isRunning == true }
     #endif
 
-    /// The app's single window.
-    var mainWindow: NSWindow? {
-        NSApp.windows.first { $0.identifier?.rawValue.contains(MainView.windowID) == true }
-    }
+    /// The app's single window, handed over by `MainView` once it is on screen.
+    @ObservationIgnored weak var mainWindow: NSWindow?
 
     // MARK: - Permission
 
