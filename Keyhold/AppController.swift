@@ -9,6 +9,7 @@ final class AppController {
     let lock: KeyboardLock
     private(set) var isTrusted = Permissions.isTrusted
 
+    @ObservationIgnored private let sounds = Sounds(holdDuration: ChordDetector.holdDuration)
     @ObservationIgnored private var tap: EventTap?
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var permissionMonitor: Task<Void, Never>?
@@ -27,6 +28,13 @@ final class AppController {
             onInterruption: { [lock] in lock.resetChord() }
         )
         lock.onPhaseChange = { [weak self] old, new in self?.phaseDidChange(from: old, to: new) }
+        lock.onCommandPress = { [weak self] isLeft in
+            // This runs inside the event tap callback, so the sound waits its turn.
+            DispatchQueue.main.async {
+                guard let self, self.preferences.playSounds else { return }
+                self.sounds.keyDown(isLeft ? .left : .right)
+            }
+        }
         preferences.onAutoUnlockChange = { [lock] in lock.autoUnlockDelay = $0.delay }
         unlockWhenSessionLeaves()
         monitorPermission()
@@ -95,7 +103,18 @@ final class AppController {
 
         let wasLocked = old == .locked || old == .disarming
         let isLocked = lock.isLocked
-        guard wasLocked != isLocked else { return }
+        guard wasLocked != isLocked else {
+            // The ring started or was let go early; a completed hold is handled below.
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.preferences.playSounds else { return }
+                switch new {
+                case .arming: self.sounds.holdBegan(unlocking: false)
+                case .disarming: self.sounds.holdBegan(unlocking: true)
+                case .idle, .locked: self.sounds.holdCancelled()
+                }
+            }
+            return
+        }
         // This can run inside the event tap callback, so defer the slow work.
         DispatchQueue.main.async { [weak self] in
             self?.presentLockState(isLocked)
@@ -116,9 +135,7 @@ final class AppController {
         }
         // Felt only with a finger on the trackpad; harmless otherwise.
         NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
-        if preferences.playSounds {
-            NSSound(named: isLocked ? "Tink" : "Pop")?.play()
-        }
+        if preferences.playSounds { sounds.finished(locked: isLocked) }
         NSAccessibility.post(
             element: NSApplication.shared,
             notification: .announcementRequested,

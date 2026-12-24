@@ -242,7 +242,7 @@ struct SettingsView: View {
                     Text(option.title).tag(option)
                 }
             }
-            Toggle("Play a sound when locking and unlocking", isOn: $preferences.playSounds)
+            Toggle("Play sounds", isOn: $preferences.playSounds)
         }
         .formStyle(.grouped)
         .frame(width: 420)

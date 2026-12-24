@@ -38,6 +38,8 @@ final class KeyboardLock {
     }
 
     @ObservationIgnored var onPhaseChange: ((_ old: Phase, _ new: Phase) -> Void)?
+    /// Called when a ⌘ key goes down: `true` for the left one.
+    @ObservationIgnored var onCommandPress: ((_ isLeft: Bool) -> Void)?
 
     @ObservationIgnored private let now: () -> TimeInterval
     @ObservationIgnored private var detector = ChordDetector()
@@ -116,8 +118,14 @@ final class KeyboardLock {
     private func refresh() {
         let time = now()
 
-        if detector.leftDown != leftCommandDown { leftCommandDown = detector.leftDown }
-        if detector.rightDown != rightCommandDown { rightCommandDown = detector.rightDown }
+        if detector.leftDown != leftCommandDown {
+            leftCommandDown = detector.leftDown
+            if leftCommandDown { onCommandPress?(true) }
+        }
+        if detector.rightDown != rightCommandDown {
+            rightCommandDown = detector.rightDown
+            if rightCommandDown { onCommandPress?(false) }
+        }
 
         let progress = detector.progress(at: time)
         if progress != holdProgress { holdProgress = progress }
