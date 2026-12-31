@@ -1,26 +1,33 @@
 <p align="center">
-  <img src="docs/brand/icon.png" width="128" height="128" alt="Keyhold icon">
+  <img src="docs/brand/icon.png" width="112" height="112" alt="Keyhold icon">
 </p>
 
 <h1 align="center">Keyhold</h1>
 
-<p align="center"><strong>Lock your keyboard so you can clean it.</strong></p>
+<p align="center"><strong>Lock your Mac's keyboard so you can clean it.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/neutrino225/keyhold/releases/latest"><strong>Download for Mac</strong></a>
+  <a href="https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip"><strong>Download for Mac</strong></a>
   &nbsp;·&nbsp; <a href="https://keyholdapp.vercel.app/">Website</a>
-  &nbsp;·&nbsp; macOS 26 or later &nbsp;·&nbsp; Apple silicon and Intel
+  &nbsp;·&nbsp; <a href="https://github.com/neutrino225/keyhold/releases">All versions</a>
+  &nbsp;·&nbsp; <a href="https://github.com/neutrino225/keyhold/issues">Report a problem</a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/neutrino225/keyhold/releases/latest"><img src="https://img.shields.io/github/v/release/neutrino225/keyhold?label=latest&color=1a1a1a" alt="Latest release"></a>
+  <a href="https://github.com/neutrino225/keyhold/releases"><img src="https://img.shields.io/github/downloads/neutrino225/keyhold/total?color=1a1a1a" alt="Downloads"></a>
   <a href="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml"><img src="https://github.com/neutrino225/keyhold/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 </p>
 
+<p align="center">Free. macOS 26 or later. Apple silicon and Intel.</p>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/locked-dark.png">
-    <img src="docs/screenshots/locked-light.png" width="400" alt="Keyhold with the keyboard locked">
-  </picture>
+  <a href="https://keyholdapp.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
+      <img src="docs/screenshots/hero-light.png" width="880" alt="A cloth wiping a MacBook keyboard while Keyhold shows Keyboard locked and nothing is typed into the note that is open">
+    </picture>
+  </a>
 </p>
 
 Crumbs under the keys, a smudged trackpad, a cat on the desk. Keyhold switches your keyboard off for
@@ -36,9 +43,16 @@ a moment so you can wipe it down without typing nonsense into whatever is open.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ready-dark.png">
-    <img src="docs/screenshots/ready-light.png" width="400" alt="Keyhold ready to lock">
+    <img src="docs/screenshots/ready-light.png" width="300" alt="Keyhold ready to lock">
+  </picture>
+  &nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/locked-dark.png">
+    <img src="docs/screenshots/locked-light.png" width="300" alt="Keyhold with the keyboard locked">
   </picture>
 </p>
+
+You can [try it in your browser](https://keyholdapp.vercel.app/#demo) before you download it.
 
 ## Why it's safe to use
 
@@ -49,7 +63,7 @@ a moment so you can wipe it down without typing nonsense into whatever is open.
 
 ## Install
 
-1. Download `Keyhold.zip` from the [latest release](../../releases/latest) and unzip it.
+1. [Download `Keyhold.zip`](https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip) and unzip it. Older versions are on the [releases page](https://github.com/neutrino225/keyhold/releases).
 2. Drag **Keyhold** into your Applications folder and open it.
 3. The first time, macOS will say it can't check the app, because Keyhold isn't notarised by Apple yet.
    Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
