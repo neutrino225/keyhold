@@ -24,22 +24,80 @@
 <a class="skip" href="#get">Skip to download</a>
 <header class="nav">
   <a class="brand" href="#top"><img src="icon.svg" width="30" height="30" alt="">Keyhold</a>
-  <nav aria-label="Page"><a href="#safe">Why it's safe</a><a href="#installing">Installing</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Page"><a href="#demo">Try it</a><a href="#safe">Why it's safe</a><a href="#installing">Installing</a><a href="#questions">Questions</a></nav>
   <a class="button small" href="#get">Download</a>
 </header>
 
 <main id="top">
-<section class="hero wrap" id="demo">
-  <div class="top">
-    <div>
-      <h1>Lock your keyboard so you can clean&nbsp;it.</h1>
-      <p class="lead">Crumbs under the keys, a smudge on the space bar, a cat on the desk. Keyhold switches your Mac's keyboard off for a moment, so you can wipe it down without typing nonsense into whatever is open.</p>
-      <div class="buy">
-        <a class="button" href="https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip">Download for Mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
-        <span class="fine">Free. macOS 26 or later.</span>
+<!-- One pinned scene. Scrolling plays it: a wipe that types, the hold, the lock, the clean, the way out. -->
+<section class="story" id="story">
+  <div class="view" id="view" data-at="0">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="s-note" id="s-note">
+        <div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><b>Notes</b></div>
+        <p class="dim">Monday</p>
+        <p>Call the dentist</p>
+        <p>Send Ana the invoice</p>
+        <p><span id="s-typed"></span><i class="caret"></i></p>
       </div>
+      <div class="s-app" id="s-app">
+        <div class="s-ring">
+          <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46.5"/><circle class="fill" id="s-fill" cx="50" cy="50" r="46.5" pathLength="1"/></svg>
+          <span class="pair"><span class="cap" id="s-cap-l">⌘</span><span class="cap" id="s-cap-r">⌘</span></span>
+          <span class="badge"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.500v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 18.500v-7A1.500 1.500 0 0 1 6.500 10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span>
+        </div>
+        <b id="s-title">Ready when you are</b>
+        <div class="s-panel"><span id="s-count">Unlock automatically after 2 minutes</span><span class="s-unlock" id="s-unlock">Unlock</span></div>
+      </div>
+      <div class="s-kb" id="s-kb"></div>
+      <div id="s-crumbs"></div>
+      <div class="s-cloth" id="s-cloth"></div>
+      <svg class="s-cursor" id="s-cursor" viewBox="0 0 24 24"><path d="M5 2.500 19 13.200l-6.200 1 3.500 6.700-2.600 1.400-3.500-6.800L5 20z"/></svg>
     </div>
+    <div class="veil"></div>
+    <div class="shade"></div>
 
+    <div class="open on" data-chapter="0">
+      <h1><span><i>Lock it.</i></span><span><i>Clean it.</i></span></h1>
+      <div class="side">
+        <p class="lead">Keyhold switches your Mac's keyboard off for a moment, so you can wipe it down without typing nonsense into whatever is open.</p>
+        <div class="buy">
+          <a class="button" href="https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip">Download for Mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+          <span class="fine">Free. macOS 26 or later.</span>
+        </div>
+      </div>
+      <p class="cue fine">Scroll to see it work</p>
+    </div>
+    <div class="chapter left" data-chapter="1">
+      <h2>Wipe a keyboard and it types back.</h2>
+      <p>A cloth presses every key it crosses. Whatever is open gets a line of nonsense, or a message sent before you meant it.</p>
+    </div>
+    <div class="chapter left" data-chapter="2">
+      <h2>Hold both ⌘&nbsp;keys.</h2>
+      <p>A ring fills while you hold. After two seconds, the keyboard locks.</p>
+    </div>
+    <div class="chapter right" data-chapter="3">
+      <h2>Now clean away.</h2>
+      <p>Every key press is caught and counted. Nothing reaches your apps.</p>
+    </div>
+    <div class="chapter left" data-chapter="4">
+      <h2>Your mouse still works.</h2>
+      <p>Only the keys are off, so you can always click Unlock. It also unlocks by itself after two minutes.</p>
+    </div>
+    <div class="chapter left" data-chapter="5">
+      <h2>Hold again, and you're back.</h2>
+      <p>Same two keys, same two seconds. Close the window and Keyhold is gone, with nothing left running.</p>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="demo">
+  <div class="wrap">
+    <div class="head rise">
+      <h2>Your turn.</h2>
+      <p class="lead">This one is live. Hold both ⌘ keys on your own keyboard and watch it lock.</p>
+    </div>
+    <div class="bench rise">
     <div class="window" id="window">
       <button class="hold" id="hold" type="button" aria-label="Hold to lock or unlock the keyboard in this demo">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46.5"/><circle class="fill" id="fill" cx="50" cy="50" r="46.5" pathLength="1"/></svg>
@@ -53,22 +111,24 @@
         <button class="button" id="unlock" type="button" hidden>Unlock</button>
       </div>
     </div>
-  </div>
-
-  <div class="board" id="board" aria-hidden="true"></div>
-  <div class="under">
-    <p class="fine" id="under">Type something. Every key you press shows up here.</p>
-    <p class="fine">The ring fills as you hold, then the keyboard locks.</p>
+      <div>
+      <div class="board" id="board" aria-hidden="true"></div>
+      <div class="under">
+        <p class="fine" id="under">Type something. Every key you press shows up here.</p>
+        <p class="fine">The ring fills as you hold, then the keyboard locks.</p>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band" id="safe">
   <div class="wrap">
-    <div class="head">
+    <div class="head rise">
       <h2>You can always get your keyboard back.</h2>
       <p class="lead">Switching off the thing you type with should feel safe. Keyhold has four ways out, and three of them need no keyboard at all.</p>
     </div>
-    <ul class="reasons">
+    <ul class="reasons rise">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500 18.500 13l-5.300 1 3 5.800-2.300 1.200-3-5.800L6 19z"/></svg><div><h3>Your mouse and trackpad keep working</h3><p>Only the keys are switched off, so you can always click Unlock.</p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><div><h3>It unlocks by itself</h3><p>After two minutes, unless you pick a different time or turn the timer off.</p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="m9.500 9.500 5 5m0-5-5 5"/></svg><div><h3>Quitting unlocks</h3><p>Closing the window, force-quitting, or putting your Mac to sleep all give the keyboard back.</p></div></li>
@@ -79,11 +139,11 @@
 
 <section class="band" id="installing">
   <div class="wrap">
-    <div class="head">
+    <div class="head rise">
       <h2>From download to a clean keyboard.</h2>
       <p class="lead">Keyhold isn't checked by Apple yet, so your Mac asks twice before it lets it run. It takes about a minute, once.</p>
     </div>
-    <ol class="steps">
+    <ol class="steps rise">
       <li>
         <h3>Drag Keyhold to Applications</h3>
         <p>Unzip the download, then drop Keyhold on the folder.</p>
@@ -109,7 +169,7 @@
 </section>
 
 <section class="band" id="questions">
-  <div class="wrap asks">
+  <div class="wrap asks rise">
     <h2>Good to know</h2>
     <dl>
       <div><dt>Does it block every key?</dt><dd>Every key an app is allowed to block. The Touch ID and power button can't be blocked by anyone, so keep off it while you clean.</dd></div>
@@ -121,7 +181,7 @@
 </section>
 
 <section class="band get" id="get">
-  <div class="wrap">
+  <div class="wrap rise">
     <img src="icon.svg" width="112" height="112" alt="">
     <h2>Keyhold is free.</h2>
     <p class="lead">No account, no ads, nothing running in the background.</p>
@@ -141,5 +201,6 @@
   </div>
 </footer>
 <script src="app.js" defer></script>
+<script src="story.js" defer></script>
 </body>
 </html>
