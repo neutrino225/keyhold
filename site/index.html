@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyhold, lock your Mac's keyboard so you can clean it</title>
+<meta name="description" content="Keyhold switches your Mac's keyboard off while you wipe it down. Hold both ⌘ keys for two seconds to lock, and again to unlock. Free.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://keyholdapp.vercel.app/">
+<meta property="og:title" content="Keyhold, lock your keyboard so you can clean it">
+<meta property="og:description" content="Hold both ⌘ keys for two seconds to lock your Mac's keyboard, and again to unlock. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keyholdapp.vercel.app/">
+<meta property="og:image" content="https://keyholdapp.vercel.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#get">Skip to download</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.svg" width="30" height="30" alt="">Keyhold</a>
+  <nav aria-label="Page"><a href="#safe">Why it's safe</a><a href="#installing">Installing</a><a href="#questions">Questions</a></nav>
+  <a class="button small" href="#get">Download</a>
+</header>
+
+<main id="top">
+<section class="hero wrap" id="demo">
+  <div class="top">
+    <div>
+      <h1>Lock your keyboard so you can clean&nbsp;it.</h1>
+      <p class="lead">Crumbs under the keys, a smudge on the space bar, a cat on the desk. Keyhold switches your Mac's keyboard off for a moment, so you can wipe it down without typing nonsense into whatever is open.</p>
+      <div class="buy">
+        <a class="button" href="https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip">Download for Mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+        <span class="fine">Free. macOS 26 or later.</span>
+      </div>
+    </div>
+
+    <div class="window" id="window">
+      <button class="hold" id="hold" type="button" aria-label="Hold to lock or unlock the keyboard in this demo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46.5"/><circle class="fill" id="fill" cx="50" cy="50" r="46.5" pathLength="1"/></svg>
+        <span class="pair" aria-hidden="true"><span class="cap" data-cap="MetaLeft">⌘</span><span class="cap" data-cap="MetaRight">⌘</span></span>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.500v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 18.500v-7A1.500 1.500 0 0 1 6.500 10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span>
+      </button>
+      <h2 id="title" aria-live="polite">Try it right here</h2>
+      <p class="say" id="say">Hold both ⌘ keys on your keyboard for two seconds. No keyboard? Press and hold the ring.</p>
+      <div class="panel">
+        <p id="count">This page only pretends. The app does it for real.</p>
+        <button class="button" id="unlock" type="button" hidden>Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="board" id="board" aria-hidden="true"></div>
+  <div class="under">
+    <p class="fine" id="under">Type something. Every key you press shows up here.</p>
+    <p class="fine">The ring fills as you hold, then the keyboard locks.</p>
+  </div>
+</section>
+
+<section class="band" id="safe">
+  <div class="wrap">
+    <div class="head">
+      <h2>You can always get your keyboard back.</h2>
+      <p class="lead">Switching off the thing you type with should feel safe. Keyhold has four ways out, and three of them need no keyboard at all.</p>
+    </div>
+    <ul class="reasons">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500 18.500 13l-5.300 1 3 5.800-2.300 1.200-3-5.800L6 19z"/></svg><div><h3>Your mouse and trackpad keep working</h3><p>Only the keys are switched off, so you can always click Unlock.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><div><h3>It unlocks by itself</h3><p>After two minutes, unless you pick a different time or turn the timer off.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="m9.500 9.500 5 5m0-5-5 5"/></svg><div><h3>Quitting unlocks</h3><p>Closing the window, force-quitting, or putting your Mac to sleep all give the keyboard back.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M3 9h18"/></svg><div><h3>Nothing runs in the background</h3><p>Keyhold is one window. There's no menu bar icon and nothing left running once you close it.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="installing">
+  <div class="wrap">
+    <div class="head">
+      <h2>From download to a clean keyboard.</h2>
+      <p class="lead">Keyhold isn't checked by Apple yet, so your Mac asks twice before it lets it run. It takes about a minute, once.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Drag Keyhold to Applications</h3>
+        <p>Unzip the download, then drop Keyhold on the folder.</p>
+        <div class="pic" aria-hidden="true"><div class="drop"><img src="icon.svg" alt=""><i></i><svg viewBox="0 0 24 24"><path d="M3 7.500A2.500 2.500 0 0 1 5.500 5h4l2 2.500h7A2.500 2.500 0 0 1 21 10v6.500a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 16.500z"/></svg></div></div>
+      </li>
+      <li>
+        <h3>Open it, then click Done</h3>
+        <p>Your Mac stops it this once, because Apple hasn't checked it.</p>
+        <div class="pic" aria-hidden="true"><div class="pane center"><img src="icon.svg" alt=""><b>“Keyhold” Not Opened</b><div class="row"><span>Move to Trash</span><span class="key-b">Done</span></div></div></div>
+      </li>
+      <li>
+        <h3>Click Open Anyway</h3>
+        <p>It's in System Settings, under Privacy &amp; Security. Scroll down to find it.</p>
+        <div class="pic" aria-hidden="true"><div class="pane"><b>Privacy &amp; Security</b><p>“Keyhold” was blocked to protect your Mac.</p><div class="row"><span class="key-b">Open Anyway</span></div></div></div>
+      </li>
+      <li>
+        <h3>Switch on Accessibility</h3>
+        <p>macOS asks this of any app that pauses the keyboard. Keyhold opens the right page for you.</p>
+        <div class="pic" aria-hidden="true"><div class="pane"><b>Accessibility</b><p>Allow the apps below to control your computer.</p><div class="line"><b>Keyhold</b><span class="switch"></span></div></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap asks">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Does it block every key?</dt><dd>Every key an app is allowed to block. The Touch ID and power button can't be blocked by anyone, so keep off it while you clean.</dd></div>
+      <div><dt>What about the trackpad or the screen?</dt><dd>Keyhold only switches off the keys. To wipe the trackpad or the screen, lock your Mac instead.</dd></div>
+      <div><dt>What does it know about me?</dt><dd>Nothing. There's no account and no analytics, and it never goes online. It counts the key presses it catches and doesn't keep which keys they were.</dd></div>
+      <div><dt>Why does it need Accessibility access?</dt><dd>That's the permission macOS uses for anything that steps between the keyboard and your apps. Keyhold uses it only while its window is open.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="wrap">
+    <img src="icon.svg" width="112" height="112" alt="">
+    <h2>Keyhold is free.</h2>
+    <p class="lead">No account, no ads, nothing running in the background.</p>
+    <div class="buy">
+      <a class="button" href="https://github.com/neutrino225/keyhold/releases/latest/download/Keyhold.zip">Download for Mac</a>
+      <a class="button quiet" href="https://github.com/neutrino225/keyhold">Read the code</a>
+    </div>
+    <p class="fine">macOS 26 or later, on Apple silicon or Intel.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fine">
+    <p>Keyhold is free, and its code is public.</p>
+    <p><a href="https://github.com/neutrino225/keyhold/releases">All versions</a> &nbsp; <a href="https://github.com/neutrino225/keyhold/issues">Report a problem</a></p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

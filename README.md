@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/neutrino225/keyhold/releases/latest"><strong>Download for Mac</strong></a>
+  &nbsp;·&nbsp; <a href="https://keyholdapp.vercel.app/">Website</a>
   &nbsp;·&nbsp; macOS 26 or later &nbsp;·&nbsp; Apple silicon and Intel
 </p>
 
@@ -64,6 +65,8 @@ Keyhold has no account, no analytics and makes no network connections.
 - Keyhold only blocks the keyboard. To clean the trackpad or screen, lock the Mac instead.
 
 ## For developers
+
+The website at [keyholdapp.vercel.app](https://keyholdapp.vercel.app/) is the static page in [`site/`](site), deployed to Vercel with `vercel deploy --prod` from that folder.
 
 Keyhold is a small native SwiftUI app with no dependencies. Build steps, tests and the end-to-end
 self-test are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); the brand guide is in [docs/BRAND.md](docs/BRAND.md).
