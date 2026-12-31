@@ -3,32 +3,49 @@
 const HOLD = 2000;
 const AUTO = 120;
 
+// A MacBook's keyboard: [code, legend, width in keys, { top: second legend, c: how the legend sits }].
 const ROWS = [
-  [['Backquote', '`'], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', 'delete', 1.5]],
-  [['Tab', 'tab', 1.5], ['KeyQ', 'Q'], ['KeyW', 'W'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'], ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\']],
-  [['CapsLock', 'caps', 1.75], ['KeyA', 'A'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'], ['KeyJ', 'J'], ['KeyK', 'K'], ['KeyL', 'L'], ['Semicolon', ';'], ['Quote', '\''], ['Enter', 'return', 1.75]],
-  [['ShiftLeft', 'shift', 2.25], ['KeyZ', 'Z'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', 'M'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'shift', 2.25]],
-  [['Fn', 'fn'], ['ControlLeft', '⌃'], ['AltLeft', '⌥'], ['MetaLeft', '⌘', 1.25], ['Space', '', 5], ['MetaRight', '⌘', 1.25], ['AltRight', '⌥'], ['ArrowLeft', '←', .75], ['ArrowUp', '↑', .75], ['ArrowDown', '↓', .75], ['ArrowRight', '→', .75]],
+  [['Escape','esc',1.5,{c:'word l'}],['F1','F1',1,{c:'fkey'}],['F2','F2',1,{c:'fkey'}],['F3','F3',1,{c:'fkey'}],['F4','F4',1,{c:'fkey'}],['F5','F5',1,{c:'fkey'}],['F6','F6',1,{c:'fkey'}],['F7','F7',1,{c:'fkey'}],['F8','F8',1,{c:'fkey'}],['F9','F9',1,{c:'fkey'}],['F10','F10',1,{c:'fkey'}],['F11','F11',1,{c:'fkey'}],['F12','F12',1,{c:'fkey'}],['TouchID','',1,{c:'touch'}]],
+  [['Backquote','`',1,{top:'~',c:'two'}],['Digit1','1',1,{top:'!',c:'two'}],['Digit2','2',1,{top:'@',c:'two'}],['Digit3','3',1,{top:'#',c:'two'}],['Digit4','4',1,{top:'$',c:'two'}],['Digit5','5',1,{top:'%',c:'two'}],['Digit6','6',1,{top:'^',c:'two'}],['Digit7','7',1,{top:'&',c:'two'}],['Digit8','8',1,{top:'*',c:'two'}],['Digit9','9',1,{top:'(',c:'two'}],['Digit0','0',1,{top:')',c:'two'}],['Minus','-',1,{top:'_',c:'two'}],['Equal','=',1,{top:'+',c:'two'}],['Backspace','delete',1.5,{c:'word r'}]],
+  [['Tab','tab',1.5,{c:'word l'}],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','[',1,{top:'{',c:'two'}],['BracketRight',']',1,{top:'}',c:'two'}],['Backslash','\\',1,{top:'|',c:'two'}]],
+  [['CapsLock','caps lock',1.8,{c:'word l'}],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';',1,{top:':',c:'two'}],['Quote','\'',1,{top:'"',c:'two'}],['Enter','return',1.8,{c:'word r'}]],
+  [['ShiftLeft','shift',2.35,{c:'word l'}],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',',',1,{top:'<',c:'two'}],['Period','.',1,{top:'>',c:'two'}],['Slash','/',1,{top:'?',c:'two'}],['ShiftRight','shift',2.35,{c:'word r'}]],
+  [['Fn','fn',1,{c:'word l'}],['ControlLeft','control',1,{top:'⌃',c:'word r'}],['AltLeft','option',1,{top:'⌥',c:'word r'}],['MetaLeft','command',1.25,{top:'⌘',c:'word r cmd'}],['Space','',5.3],['MetaRight','command',1.25,{top:'⌘',c:'word l cmd'}],['AltRight','option',1,{top:'⌥',c:'word l'}],['Arrows']],
 ];
+const ARROWS = [['ArrowLeft', '◀'], ['ArrowUp', '▲'], ['ArrowDown', '▼'], ['ArrowRight', '▶']];
+
+function buildKeyboard(board) {
+  const made = [];
+  const cap = (code, legend, width, { top, c } = {}) => {
+    const key = document.createElement('span');
+    key.className = 'key' + (c ? ' ' + c : '');
+    if (top) key.append(Object.assign(document.createElement('i'), { textContent: top }));
+    key.append(Object.assign(document.createElement('b'), { textContent: legend }));
+    if (width) key.style.setProperty('--w', width);
+    made.push({ code, key });
+    return key;
+  };
+  for (const row of ROWS) {
+    const line = document.createElement('div');
+    line.className = 'row';
+    for (const [code, ...rest] of row) {
+      if (code !== 'Arrows') { line.append(cap(code, ...rest)); continue; }
+      const cluster = document.createElement('span');
+      cluster.className = 'arrows';
+      for (const [arrow, legend] of ARROWS) cluster.append(cap(arrow, legend, 0, { c: 'arrow ' + arrow.slice(5).toLowerCase() }));
+      line.append(cluster);
+    }
+    board.append(line);
+  }
+  return made;
+}
 
 const $ = (id) => document.getElementById(id);
 const win = $('window'), hold = $('hold'), fill = $('fill'), title = $('title'), say = $('say');
 const count = $('count'), unlock = $('unlock'), board = $('board'), under = $('under');
 const keys = {};
 
-for (const row of ROWS) {
-  const line = document.createElement('div');
-  line.className = 'row';
-  for (const [code, label, width] of row) {
-    const key = document.createElement('span');
-    key.className = code.startsWith('Meta') ? 'key cmd' : 'key';
-    key.textContent = label;
-    if (width) key.style.setProperty('--w', width);
-    keys[code] = key;
-    line.append(key);
-  }
-  board.append(line);
-}
+for (const { code, key } of buildKeyboard(board)) keys[code] = key;
 const caps = { MetaLeft: document.querySelector('[data-cap=MetaLeft]'), MetaRight: document.querySelector('[data-cap=MetaRight]') };
 
 let locked = false;
@@ -48,8 +65,8 @@ const holding = () => armed && (pointer || auto || (down.MetaLeft && down.MetaRi
 function paint() {
   for (const code of ['MetaLeft', 'MetaRight']) {
     const on = down[code] || pointer || auto;
-    caps[code].classList.toggle('down', on);
-    keys[code].classList.toggle('down', on);
+    caps[code].classList.toggle('pressed', on);
+    keys[code].classList.toggle('pressed', on);
   }
   fill.style.strokeDashoffset = locked ? level : 1 - level;
 }
@@ -57,14 +74,14 @@ function paint() {
 function words() {
   if (locked) {
     title.textContent = 'Keyboard locked';
-    say.textContent = 'Clean away. Hold both ⌘ keys for two seconds to unlock, or click Unlock.';
+    say.textContent = 'Hold both ⌘ keys again to unlock.';
     const time = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
     count.textContent = `${caught} key ${caught === 1 ? 'press' : 'presses'} caught  ·  unlocks in ${time}`;
     under.textContent = 'Go on, mash it. Nothing gets through.';
   } else {
-    title.textContent = caught ? 'Ready when you are' : 'Try it right here';
-    say.textContent = 'Hold both ⌘ keys on your keyboard for two seconds. No keyboard? Press and hold the ring.';
-    count.textContent = caught ? `That was ${caught} key ${caught === 1 ? 'press' : 'presses'} that went nowhere.` : 'This page only pretends. The app does it for real.';
+    title.textContent = 'Ready when you are';
+    say.textContent = 'Hold both ⌘ keys for two seconds, or press and hold the ring.';
+    count.textContent = caught ? `That was ${caught} key ${caught === 1 ? 'press' : 'presses'} that went nowhere.` : 'Unlock automatically after 2 minutes';
     under.textContent = 'Type something. Every key you press shows up here.';
   }
   unlock.hidden = !locked;
@@ -111,7 +128,7 @@ addEventListener('keydown', (event) => {
     run();
     return;
   }
-  if (key) key.classList.add('down');
+  if (key) key.classList.add('pressed');
   if (!locked || event.repeat) { if (locked) event.preventDefault(); return; }
   if (event.code === 'Escape') { set(false); return; }
   if (event.code === 'Tab' || event.metaKey || event.ctrlKey) return;
@@ -125,18 +142,18 @@ addEventListener('keyup', (event) => {
   if (event.code in down) {
     down[event.code] = false;
     // While ⌘ is held the browser never reports other keys coming back up, so clear them here.
-    for (const code in keys) if (!(code in down)) keys[code].classList.remove('down');
+    for (const code in keys) if (!(code in down)) keys[code].classList.remove('pressed');
     release();
     run();
     return;
   }
-  keys[event.code]?.classList.remove('down');
+  keys[event.code]?.classList.remove('pressed');
 });
 
 addEventListener('blur', () => {
   down.MetaLeft = down.MetaRight = false;
   pointer = false;
-  for (const code in keys) keys[code].classList.remove('down');
+  for (const code in keys) keys[code].classList.remove('pressed');
   release();
   run();
 });

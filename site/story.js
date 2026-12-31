@@ -16,7 +16,7 @@
 
   // The camera. Each stop is a box of the scene (centre, width, height). The box is fitted into whatever room
   // the words for that chapter leave free, so the two can't end up on top of each other at any window size.
-  const FRAMES = [[800, 720, 1440, 470], [800, 500, 1440, 940], [745, 490, 780, 940], [800, 500, 1440, 940], [910, 245, 420, 470], [800, 500, 1440, 940]];
+  const FRAMES = [[800, 720, 1120, 490], [800, 495, 1180, 930], [745, 490, 780, 940], [800, 495, 1180, 930], [910, 245, 420, 470], [800, 495, 1180, 930]];
   const lens = el('lens'), nav = document.querySelector('.nav');
   // Where the words sit inside the view, from layout alone, so an entrance animation in progress can't skew it.
   const within = (nodes) => {
@@ -52,19 +52,7 @@
 
   // Build the keyboard, and remember where each key is.
   const kb = el('s-kb'), keys = [];
-  for (const row of ROWS) {
-    const line = document.createElement('div');
-    line.className = 'row';
-    for (const [code, label, width] of row) {
-      const key = document.createElement('span');
-      key.className = code.startsWith('Meta') ? 'key cmd' : 'key';
-      key.textContent = label;
-      if (width) key.style.setProperty('--w', width);
-      line.append(key);
-      keys.push({ code, key });
-    }
-    kb.append(line);
-  }
+  keys.push(...buildKeyboard(kb));
   const place = () => {
     for (const k of keys) {
       k.x = kb.offsetLeft + k.key.offsetLeft + k.key.offsetWidth / 2;
@@ -74,7 +62,7 @@
   const cmd = keys.filter((k) => k.code.startsWith('Meta'));
 
   // Crumbs, always in the same places.
-  const crumbs = [[214, 548, 7], [352, 640, 5], [470, 610, 8], [561, 795, 6], [668, 702, 5], [742, 566, 7], [835, 880, 6], [918, 640, 8], [1004, 720, 5], [1090, 560, 6], [1162, 812, 8], [1255, 655, 5], [1330, 742, 7], [1410, 590, 6], [296, 868, 6], [1040, 884, 5]]
+  const crumbs = [[773, 806, 12], [504, 614, 13], [1122, 615, 9], [767, 675, 10], [402, 795, 15], [959, 541, 13], [715, 751, 15], [1066, 835, 15], [471, 839, 9], [1161, 790, 9], [370, 538, 10], [1210, 643, 13], [340, 757, 11], [841, 639, 15], [611, 775, 9], [980, 662, 12], [874, 562, 15], [570, 681, 10], [720, 575, 11], [1177, 870, 9], [889, 842, 10], [650, 527, 12], [562, 881, 9], [1008, 806, 10], [1059, 913, 10], [429, 722, 12], [527, 520, 11], [1216, 530, 10]]
     .map(([x, y, r]) => {
       const dot = document.createElement('i');
       Object.assign(dot.style, { left: x + 'px', top: y + 'px', width: r + 'px', height: r * .8 + 'px' });
@@ -84,7 +72,7 @@
 
   const NONSENSE = 'l;.,mkjnhbgvfcdx sza qwertf gh';
   const AFTER = 'All clean.';
-  const REST = [1470, 985], REACH = [470, 700];
+  const REST = [1310, 995], REACH = [600, 700];
   const cloth = el('s-cloth'), cursor = el('s-cursor'), fill = el('s-fill');
 
   function scene() {
@@ -96,19 +84,19 @@
     el('s-note').style.opacity = el('s-app').style.opacity = there;
 
     // The cloth: a short wipe that types, back to rest, then the proper clean once it's locked.
-    const one = span(.5, 1.2), two = span(2.45, 3.4);
+    const one = span(.5, 1.2), two = span(2.7, 3.3);
     let cx, cy, tilt;
     if (pos < 1.3) {
       const t = ease(one);
       cx = mix(REST[0], REACH[0], t); cy = mix(REST[1], REACH[1], t) + 60 * Math.sin(t * Math.PI * 3); tilt = mix(9, -4, t);
-    } else if (pos < 2.45) {
+    } else if (pos < 2.7) {
       const t = ease(span(1.3, 1.8));
       cx = mix(REACH[0], REST[0], t); cy = mix(REACH[1], REST[1], t); tilt = mix(-4, 9, t);
-    } else if (pos < 3.4) {
-      cx = mix(REST[0], 190, two); cy = mix(REST[1], 720, clamp(two * 6)) + 150 * Math.sin(two * Math.PI * 5); tilt = 6 * Math.sin(two * Math.PI * 5);
+    } else if (pos < 3.3) {
+      cx = mix(REST[0], 290, two); cy = mix(REST[1], 720, clamp(two * 6)) + 150 * Math.sin(two * Math.PI * 4); tilt = 6 * Math.sin(two * Math.PI * 4);
     } else {
-      const t = ease(span(3.4, 3.85));
-      cx = mix(190, REST[0], t); cy = mix(720, REST[1], t); tilt = mix(0, 9, t);
+      const t = ease(span(3.3, 3.7));
+      cx = mix(290, REST[0], t); cy = mix(720, REST[1], t); tilt = mix(0, 9, t);
     }
     cloth.style.transform = `translate(${cx}px,${cy}px) rotate(${tilt}deg)`;
 
@@ -117,10 +105,10 @@
     const wiping = (one > 0 && pos < 1.8) || (two > 0 && pos < 3.85);
     for (const k of keys) {
       const under = wiping && Math.abs(k.x - cx) < 150 && Math.abs(k.y - cy) < 105;
-      k.key.classList.toggle('down', under || (held && k.code.startsWith('Meta')));
+      k.key.classList.toggle('pressed', under || (held && k.code.startsWith('Meta')));
     }
-    el('s-cap-l').classList.toggle('down', held);
-    el('s-cap-r').classList.toggle('down', held);
+    el('s-cap-l').classList.toggle('pressed', held);
+    el('s-cap-r').classList.toggle('pressed', held);
 
     // The ring fills as the keys are held, and empties when they're held again.
     const level = pos < 2.25 ? span(1.75, 2.25) : pos < 4.5 ? 1 : 1 - span(4.5, 4.8);
@@ -135,8 +123,8 @@
     // The app window.
     const caught = Math.round(two * 128), left = 120 - Math.round(span(2.25, 4.5) * 18);
     el('s-title').textContent = locked ? 'Keyboard locked' : 'Ready when you are';
-    el('s-count').textContent = locked ? `${caught} key presses caught  ·  unlocks in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Unlock automatically after 2 minutes';
-    for (const c of crumbs) c.dot.classList.toggle('gone', pos >= 2.45 && (c.x > cx - 40 || pos >= 3.4));
+    el('s-count').textContent = locked ? `${caught} keys caught  ·  unlocks in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Unlock automatically after 2 minutes';
+    for (const c of crumbs) c.dot.classList.toggle('gone', pos >= 2.7 && (c.x > cx + 20 || pos >= 3.3));
 
     // The pointer glides to Unlock, to show that it can.
     const glide = ease(span(3.7, 4.2));
