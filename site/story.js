@@ -38,7 +38,7 @@
       let room, show = { ...all };
       if (i === 0) {
         const h1 = within([c.querySelector('h1')]), side = within([c.querySelector('.side')]);
-        if (narrow.matches) room = { l: pad, r: w - pad, t: h1.b + pad, b: side.t - pad }; else room = { l: pad, r: w - pad, t: Math.max(h1.b, side.b) + gap * .4, b: h - pad - 44 };
+        if (narrow.matches) room = { l: pad, r: w - pad, t: h1.b + pad, b: side.t - pad }; else room = { l: pad, r: w - pad, t: Math.max(h1.b, side.b) + gap * .4, b: h - pad * 1.4 };
       } else {
         const words = within([c]);
         if (narrow.matches) { room = { l: pad, r: w - pad, t: top, b: words.t - gap }; show.b = words.t - gap; }
